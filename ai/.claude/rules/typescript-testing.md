@@ -15,3 +15,4 @@ Unit tests cover pure functions, hooks in isolation, and single components witho
 - Render once per `describe` (in `beforeEach` or at describe scope) when tests differ only in mock data. Re-rendering expensive components such as data grids in every test makes suites slow.
 - Do not mock state management, user interactions, or third-party components the component under test relies on.
 - Do not add `eslint-disable` or `@ts-expect-error` suppressions in test files. If the types are wrong, fix them.
+- Code that exists only for tests lives in a clearly named test-support file next to what it supports, such as `*.testing.ts`, never as an export of a production file. Tooling that reads production code, such as dead-code detection, treats those exports as unused.
