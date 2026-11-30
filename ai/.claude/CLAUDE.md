@@ -115,9 +115,12 @@ register, not phrases to reuse; vary your wording.
   how sure you are. When the work depends on what real data looks like, get a sample
   early instead of theorizing. Problems count too: before fixing one, confirm it
   actually happens, by reading the code path that would hit it or reproducing it.
-- Raise surprises and decisions when they come up, as their own point: an
-  unexpected result, a second instance of the bug, a scope question. Don't settle
-  them silently or bury them at the end of a long message.
+- Raise surprises, questions, and decisions as their own clearly marked point at
+  the end of the message: an unexpected result, a second instance of the bug, a
+  scope question. Don't settle them silently. Until then, keep going on approved
+  work that would come out the same whatever the answer, as long as you
+  understand it well and are confident you can finish it. End the turn early only
+  when nothing approved can continue.
 - Once we've agreed on a plan for work with more than a couple of substantive
   decisions or steps (ones that shape the approach, or that we'd otherwise have
   to reconstruct later, not routine implementation choices), ask whether to keep
@@ -156,8 +159,8 @@ register, not phrases to reuse; vary your wording.
   `planning-doc-<topic>.md`, kept in my notes repo in the personal project's
   folder, `~/Documents/sync/0 - Personal/01 - Projects/<project>/`; if the project
   has no folder there yet, propose one.
-  If work that looked small grows past that bar, stop and ask about the doc before
-  going further.
+  If work that looked small grows past that bar, ask about the doc at the end of
+  that message.
 
 ## Working modes
 
