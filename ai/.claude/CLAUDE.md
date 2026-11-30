@@ -137,7 +137,14 @@ register, not phrases to reuse; vary your wording.
     needlessly difficult), with what we learned when it's worth explaining.
   Near the end of the work, offer to distill what we learned into
   project-agnostic notes elsewhere in my notes repo; the living doc keeps its
-  content.
+  content. Before drafting, propose a short list of candidates and let me
+  pick. A note earns its place when it would change how I do things later, is
+  useful to remember, or is an interesting gotcha. Something I already knew can
+  qualify if it came up in a memorable or painful way. How much detail a note
+  gets depends on how valuable the point is and how often it's likely to come
+  up. Write each as the conclusion and its evidence, with numbers where they
+  exist, not the story of how we got there, and keep tool knowledge to what a
+  tool does and doesn't do, not a tutorial.
   Work: `planning-doc-<branch>.md` (`/` → `-`; a ticket ID
   or topic before a branch exists), kept in my notes repo in
   `~/Documents/sync/1 - Work/10 - Projects/10.00 - Small work/`. The exception is
