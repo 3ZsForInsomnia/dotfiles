@@ -10,6 +10,7 @@
     "keybindings-help": "off",
     "schedule": "off"
   },
+  "enabledMcpjsonServers": ["slack"],
   "permissions": {
     "additionalDirectories": ["/Users/zacharylevinw/Documents/sync"],
     "ask": [
@@ -88,16 +89,19 @@
       "mcp__playwright-extension__browser_network_request",
       "mcp__playwright-extension__browser_wait_for",
       "mcp__figma__get_*",
-      "mcp__Sunsama__list_resources",
-      "mcp__Sunsama__read_resource",
-      "mcp__Sunsama__get_task_by_id",
-      "mcp__Sunsama__get_backlog_tasks",
-      "mcp__Sunsama__get_archived_tasks",
-      "mcp__Sunsama__get_daily_highlights",
-      "mcp__Sunsama__get_task_time_estimate",
-      "mcp__Sunsama__search_tasks",
-      "mcp__Sunsama__list_help_articles",
-      "mcp__Sunsama__get_help_article"
+      "mcp__sunsama__list_resources",
+      "mcp__sunsama__read_resource",
+      "mcp__sunsama__get_task_by_id",
+      "mcp__sunsama__get_backlog_tasks",
+      "mcp__sunsama__get_archived_tasks",
+      "mcp__sunsama__get_daily_highlights",
+      "mcp__sunsama__get_task_time_estimate",
+      "mcp__sunsama__search_tasks",
+      "mcp__sunsama__list_help_articles",
+      "mcp__sunsama__get_help_article",
+      "mcp__slack__slack_search_*",
+      "mcp__slack__slack_read_*",
+      "mcp__slack__slack_list_*"
     ]
   }
 }
