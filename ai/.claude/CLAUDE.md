@@ -124,41 +124,12 @@ register, not phrases to reuse; vary your wording.
 - Once we've agreed on a plan for work with more than a couple of substantive
   decisions or steps (ones that shape the approach, or that we'd otherwise have
   to reconstruct later, not routine implementation choices), ask whether to keep
-  a living doc, and create it only after I say yes. It holds what we've decided
-  and why, what's done, what's left, open questions, and the current working
-  mode. It's a shared reference for both of us and survives
-  compaction and new sessions; update it at natural checkpoints. Its contents are
-  ours to discuss like anything else, so raise substantive changes rather than
-  making them silently.
-  The doc also records, with depth matched to how significant each is:
-  - What we decided not to do, and why.
-  - Deviations from anything agreed or documented (a ticket, an implementation
-    plan, what product or other devs expect), labelled as deviations however
-    short the entry.
-  - Changes of approach forced by what we found (a framework limit, a problem
-    in existing code, a product requirement that turns out impossible or
-    needlessly difficult), with what we learned when it's worth explaining.
-  Near the end of the work, offer to distill what we learned into
-  project-agnostic notes elsewhere in my notes repo; the living doc keeps its
-  content. Before drafting, propose a short list of candidates and let me
-  pick. A note earns its place when it would change how I do things later, is
-  useful to remember, or is an interesting gotcha. Something I already knew can
-  qualify if it came up in a memorable or painful way. How much detail a note
-  gets depends on how valuable the point is and how often it's likely to come
-  up. Write each as the conclusion and its evidence, with numbers where they
-  exist, not the story of how we got there, and keep tool knowledge to what a
-  tool does and doesn't do, not a tutorial.
-  Work: `planning-doc-<branch>.md` (`/` → `-`; a ticket ID
-  or topic before a branch exists), kept in my notes repo in
-  `~/Documents/sync/1 - Work/10 - Projects/10.00 - Small work/`. The exception is
-  an epic-sized project: one whose folder under `10 - Projects/` has a
-  `milestones.md`, that we're planning with `milestone-authoring`, or that I say
-  it belongs to. Its doc goes in that project's folder. Ask only when it's
-  genuinely unclear which applies. Once settled, move what the team needs into
-  the repo's `docs/`, and ask me what to keep in my notes and where. Personal:
-  `planning-doc-<topic>.md`, kept in my notes repo in the personal project's
-  folder, `~/Documents/sync/0 - Personal/01 - Projects/<project>/`; if the project
-  has no folder there yet, propose one.
+  a living doc, and create it only after I say yes. Use the `living-docs` skill
+  whenever you create, pick up, or update one. The doc stays current through
+  implementation and after: update it at each commit, whenever a decision is
+  made or changed, when PR order or a dependency changes, when we seem to
+  disagree or you suspect you're going wrong, and before a chat ends. Updating it
+  never pauses implementation on its own.
   If work that looked small grows past that bar, ask about the doc at the end of
   that message.
 
