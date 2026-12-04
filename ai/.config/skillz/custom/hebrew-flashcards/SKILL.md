@@ -60,7 +60,7 @@ Rules:
 
 1. For each word: verify it, gather meanings, and check for duplicates. Search the Hebrew deck with `nc:<word>` (Anki's niqqud-insensitive match), e.g. `deck:Hebrew nc:<word>`, then confirm hits with `notesInfo`.
 2. Flag rich-card candidates and ask about them; everything else is `Basic`.
-3. Add each note type's cards with one `addNotes` call. Its approval prompt is Zach's preview of the batch, so don't ask for a separate confirmation first.
+3. Show the batch in chat (each card's fields, note type, and deck) and wait for Zach's OK. Then add each note type's cards with one `addNotes` call. Never treat the `addNotes` permission prompt as the preview: Claude often runs with tools auto-approved, and the prompt doesn't show the arguments anyway.
 4. Summarize, then offer related words: Pealim's related words for each word, plus your own suggestions, as one numbered pick list. Add the ones he picks the same way.
 
 **Grammar set**

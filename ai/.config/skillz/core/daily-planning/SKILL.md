@@ -179,7 +179,9 @@ routine that combines them. Reason over them:
   missing. No hard cutoff; nearer things just rank higher.
 - **Against the day's shape.** Use the calendar's free blocks and today's rhythm
   (early start, mid-day gym) for how much actually fits, as context, not a
-  schedule you write.
+  schedule you write. On workdays, reserve about an hour for code review before
+  counting what fits: review requests arrive every day but are never entered as
+  tasks, so a plan that ignores them is overcommitted from the start.
 - **Tie work to the track.** Where a candidate is named `[PREFIX-n]: ...`, note which
   milestone it moves, so priority reflects what's actually due.
 
