@@ -11,12 +11,10 @@ tags.*
 # Skill content is public and never work data; file names like WorkSans,
 # workflows, and framework only match *work* by accident.
 !ai/.config/skillz/**
-# Symlink to PERSONAL settings.json (no work data); path just happens to contain "work".
-# Re-include only this exact chain, not a wildcard, so real work files stay excluded.
+# Slack's public MCP endpoint and OAuth client ID; no secrets. Re-include only
+# this exact chain, not a wildcard, so real work files stay excluded. Work's
+# Claude settings live in the secrets repo (mksecret), not here.
 !ai/src/work/
-!ai/src/work/.claude/
-!ai/src/work/.claude/settings.json
-# Slack's public MCP endpoint and OAuth client ID; no secrets.
 !ai/src/work/.mcp.json
 
 # Miscellaneous stuff that shouldn't be committed
@@ -25,6 +23,7 @@ rss/.newsboat/cache.db
 i3wm/.local/share/nvim
 linear-client/config
 *.zwc
+__pycache__/
 .env*
 base.yml
 
