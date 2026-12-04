@@ -94,8 +94,8 @@ return {
             show_model_choices = true,
           },
           -- Local model. All tuning lives in config.codecompanion.models so the
-          -- model can be swapped in one place. Shared with minuet (text
-          -- completion) and CodeCompanion's inline + background strategies.
+          -- model can be swapped in one place. Used by CodeCompanion's inline
+          -- and background strategies.
           [cc_models.local_adapter] = function()
             return require("codecompanion.adapters").extend("ollama", {
               name = cc_models.local_adapter,

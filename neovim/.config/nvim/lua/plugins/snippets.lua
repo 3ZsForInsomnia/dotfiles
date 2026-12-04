@@ -168,10 +168,22 @@ return {
           api_key = "TERM",
           name = "Ollama",
           end_point = "http://localhost:11434/v1/completions",
-          model = cc_models.local_model,
+          model = cc_models.completion_model,
           optional = {
             max_tokens = 256,
             top_p = 0.9,
+          },
+          -- Ollama's template for this model doesn't accept `suffix`, so the
+          -- FIM prompt is built here with the model's special tokens.
+          template = {
+            prompt = function(context_before_cursor, context_after_cursor, _)
+              return "<|fim_prefix|>"
+                .. context_before_cursor
+                .. "<|fim_suffix|>"
+                .. context_after_cursor
+                .. "<|fim_middle|>"
+            end,
+            suffix = false,
           },
         },
       },
