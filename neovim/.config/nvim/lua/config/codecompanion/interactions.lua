@@ -62,7 +62,7 @@ return {
   background = {
     adapter = {
       name = cc_models.local_adapter,
-      model = cc_models.local_model,
+      model = cc_models.title_model,
     },
     chat = {
       callbacks = {

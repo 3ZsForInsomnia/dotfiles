@@ -11,10 +11,10 @@
 -- NOTE: switching models mid-chat within the ACP adapter can reset the session.
 -- That's Claude Code behavior, not something these presets control.
 --
--- `local_model` is a local (Ollama) model, also used by minuet (text completion)
--- and CodeCompanion's inline + background strategies. One warm instance serves
--- all three; see plugins/ai.lua for the adapter and startup config for the
--- OLLAMA_* env vars that keep minuet and CodeCompanion on the same instance.
+-- `local_model` is a local (Ollama) model, used by CodeCompanion's inline
+-- strategy. The background strategy (chat titles) uses `title_model`, and
+-- minuet (code completion) uses `completion_model`. See plugins/ai.lua for the
+-- adapter and startup config for the OLLAMA_* env vars.
 local M = {}
 
 -- Local model tuning. To swap the local model, change M.local_model (and, if the
@@ -23,8 +23,13 @@ M.local_adapter = "local_llm"
 M.local_model = "codestral:22b-v0.1-q4_0"
 M.local_num_ctx = 16384 -- keep in sync with OLLAMA_CONTEXT_LENGTH (startup)
 M.local_temperature = 0.2
-M.local_keep_alive = "1h"
+M.local_keep_alive = "10m"
 M.local_think = false
+-- Chat titles are short and disposable, so they get a tiny model on the same
+-- adapter instead of loading the full local model.
+M.title_model = "gemma3:270m"
+-- Code completion needs a model trained for fill-in-the-middle.
+M.completion_model = "granite4.1:3b"
 
 -- Remote model selection (friendly names resolved by Claude Code).
 -- remote_thinking_model is also the claude_code adapter's default in

@@ -28,7 +28,7 @@ alias lama-restart="launchctl kickstart -k gui/$(id -u)/com.user.ollama"
 : "${LBM_URL:=http://localhost:11434/api/generate}"
 : "${LBM_TEMP:=0.1}"
 # Calls are stateless; this only keeps the model loaded in memory between them.
-: "${LBM_KEEP_ALIVE:=1h}"
+: "${LBM_KEEP_ALIVE:=10m}"
 # Input cap, at roughly 4 chars per token. Ollama silently drops the front of a
 # prompt that overflows its context window, so stay well under the window and
 # leave room for the reply. Scale this with the model's context length.

@@ -10,7 +10,7 @@ return {
     enabled = true,
   },
   history = {
-    enabled = true,
+    enabled = false,
     opts = {
       keymap = "gh",
       save_chat_keymap = "sc",
@@ -27,7 +27,7 @@ return {
         -- Titles are cheap/disposable: generate them with the free local
         -- model instead of defaulting to the chat adapter (Opus over ACP).
         adapter = cc_models.local_adapter,
-        model = cc_models.local_model,
+        model = cc_models.title_model,
         refresh_every_n_prompts = 8, -- re-title sparingly, not every message
         max_refreshes = 10, -- but let the name keep evolving across a long chat
       },
