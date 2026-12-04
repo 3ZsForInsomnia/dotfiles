@@ -17,10 +17,16 @@ export GIT_CONFIG_GLOBAL="$XDG_CONFIG_HOME/git/.gitconfig"
 export LPASS_HOME="$XDG_DATA_HOME/lpass"
 export LPASS_AGENT_TIMEOUT=$((7 * 24 * 60 * 60)) # 7 days in seconds
 export WGETRC="$XDG_CONFIG_HOME/wget/wgetrc"
+export ARDUINO_CONFIG_FILE="$XDG_CONFIG_HOME/arduino-cli/arduino-cli.yaml"
 
 export AZURE_CONFIG_DIR="$XDG_CONFIG_HOME/azure"
 export KUBECONFIG="$XDG_CONFIG_HOME/kube/config"
 export KUBECACHEDIR="$XDG_CACHE_HOME/kube"
+export ASDF_DATA_DIR="$XDG_DATA_HOME/asdf"
+export ASDF_CONFIG_FILE="$XDG_CONFIG_HOME/asdf/asdfrc"
+# Every kubelogin is brew's, which kubectl runs for AKS: asdf installs
+# infrastructure's pinned one too, which would shadow it everywhere else.
+export ASDF_KUBELOGIN_VERSION=system
 # Docker stays in ~/.docker: Docker Desktop ignores DOCKER_CONFIG and keeps
 # installing CLI plugins (e.g. docker-pass) and MCP Toolkit state there.
 
@@ -60,6 +66,7 @@ export JIRA_BROWSER="google-chrome"
 
 typeset -U path # Ensures unique entries
 path=(
+  "$ASDF_DATA_DIR/shims"
   "$JAVA_HOME"
   "/opt/homebrew/bin"
   "$GOPATH/bin"

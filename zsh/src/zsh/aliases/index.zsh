@@ -20,13 +20,15 @@ lazyLoad directory "$HOME/src" "$alias_path/git/index.zsh" "" true
 lazyLoad directory "$HOME/Documents/sync" "$alias_path/git/index.zsh" "" true
 lazyLoad directory "$HOME/src" "$alias_path/golang.zsh" "" true
 lazyLoad directory "$HOME/src" "$alias_path/docker.zsh" "" true
+lazyLoad directory "$HOME/src" "$alias_path/ghub.zsh" "" true
+lazyLoad directory "$HOME/src" "$alias_path/devenv/index.zsh" "Lazy load devenv utils" true
+lazyLoad directory "$HOME/src/diy-mcus" "$alias_path/arduino.zsh" "Development on diy-mcus" true
+lazyLoad directory "$HOME/Documents/sync" "$alias_path/devenv/index.zsh" "Lazy load devenv utils" true
+
 lazyLoad directory "$W_PATH" "$alias_path/kubernetes.zsh" "" true
 lazyLoad directory "$W_PATH" "$alias_path/azure.zsh" "" true
 lazyLoad directory "$W_PATH" "$alias_path/jira.zsh" "" true
 lazyLoad directory "$W_PATH" "$alias_path/db.zsh" "" true
-lazyLoad directory "$HOME/src" "$alias_path/ghub.zsh" "" true
-lazyLoad directory "$HOME/src" "$alias_path/devenv/index.zsh" "Lazy load devenv utils" true
-lazyLoad directory "$HOME/Documents/sync" "$alias_path/devenv/index.zsh" "Lazy load devenv utils" true
 lazyLoad directory "$W_PATH" "$alias_path/work/index.zsh" "Lazy load work environment utils" true
 
 # Defer the initial directory check to avoid startup penalty
