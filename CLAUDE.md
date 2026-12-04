@@ -36,7 +36,9 @@ Most run through the Docker MCP gateway, which lists their tools at session
 start but only runs a server's container during a tool call. A few run directly
 because a container can't do their job: `nx` (its native core is installed for
 macOS only), `playwright-extension` and `webmcp` (talk to the real browser), and
-`figma` (the gateway only accepts https remotes).
+`figma` (the gateway only accepts https remotes). `sunsama` also runs directly,
+through `mcp-remote`, which handles its OAuth sign-in and stores the token in
+`~/.mcp-auth`.
 
 Gateway config lives in `docker/` next to `mcp.lua`:
 

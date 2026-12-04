@@ -16,6 +16,8 @@ tags.*
 !ai/src/work/
 !ai/src/work/.claude/
 !ai/src/work/.claude/settings.json
+# Slack's public MCP endpoint and OAuth client ID; no secrets.
+!ai/src/work/.mcp.json
 
 # Miscellaneous stuff that shouldn't be committed
 resurrect
