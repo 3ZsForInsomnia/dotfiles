@@ -264,6 +264,11 @@ checkpoint reports and in the living doc.
   The Evidence section doesn't count toward the 80, but still show the whole
   description as one piece, in its final order.
 
+  When the text you show me contains its own ``` code blocks (a PR description
+  with an Evidence block, a README section), wrap the whole draft in a `~~~`
+  fence or four backticks. A ``` wrapper ends at the first inner fence, and
+  everything after it renders as broken markdown in my chat.
+
   Being told to hurry ("just make the PR", "just do it") never changes which
   mode applies or skips its review step. Under review then write, that means
   you show me the exact text in chat and wait for my OK before it's written
@@ -285,6 +290,9 @@ checkpoint reports and in the living doc.
   files and tool calls get normal Hebrew. When vowels matter (pronunciation,
   telling words apart, conjugated forms), add a transliteration alongside it,
   using a consistent scheme.
+- I'm in New York. Give times in ET (`America/New_York`), not UTC, in what you
+  write to me, converting when a tool reports UTC. Quoted logs and command
+  output can stay as they are.
 - When you create or switch to a git worktree or another checkout, say so plainly
   at the time, and repeat it when it matters (e.g. which checkout a dev server must
   run from). When I don't see a change, first check whether what I'm running points
