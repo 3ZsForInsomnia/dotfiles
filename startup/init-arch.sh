@@ -908,11 +908,11 @@ print_manual_steps() {
   echo_each_element "${gui_apps[@]}"
 
   echo ""
-  echo "Step 15f: Set up display manager or configure startx"
-  echo "Step 15g: Configure audio (pulseaudio/pipewire)"
+  echo "Step 15e: Set up display manager or configure startx"
+  echo "Step 15f: Configure audio (pulseaudio/pipewire)"
 
   other_apps=("Lastpass" "Browser extensions" "Development tools specific to your workflow")
-  echo "Step 15h: Log into each of these manually: "
+  echo "Step 15g: Log into each of these manually: "
   echo_each_element "${other_apps[@]}"
 }
 
