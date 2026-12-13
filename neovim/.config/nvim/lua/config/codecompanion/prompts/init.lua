@@ -16,8 +16,6 @@ return {
 
   -- Project Management
   ["Process Improvements"] = require("config.codecompanion.prompts.process-retros"),
-  ["Meeting Prep"] = require("config.codecompanion.prompts.meetings").meeting_prep,
-  ["Meeting Cleanup"] = require("config.codecompanion.prompts.meetings").meeting_cleanup,
 
   ["AI Rabbi"] = require("config.codecompanion.prompts.ai-rabbi"),
 
