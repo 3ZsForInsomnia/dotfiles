@@ -11,11 +11,13 @@
     "schedule": "off"
   },
   "enabledMcpjsonServers": ["slack"],
+  "env": {
+    "RIPGREP_CONFIG_PATH": ""
+  },
   "permissions": {
     "additionalDirectories": ["/Users/zacharylevinw/Documents/sync"],
     "ask": [
-      "Edit(/Users/zacharylevinw/Documents/sync)",
-      "Write(/Users/zacharylevinw/Documents/sync)",
+      "Edit(~/Documents/sync/**)",
       "Bash(kubectl get secret*)"
     ],
     "deny": ["mcp__playwright-extension__browser_run_code_unsafe"],
