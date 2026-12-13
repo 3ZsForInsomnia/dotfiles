@@ -5,7 +5,7 @@
 paths_to_check=("$HOME/.cache" "$HOME/.local/state" "$HOME/.local/bin" "$HOME/.local/share" "$HOME/.config" "$HOME/.local/bin" "$HOME/src" "$HOME/Downloads/slack" "$HOME/Downloads/postman" "$HOME/Pictures/screenshots" "$HOME/Documents/test data" "$HOME/Documents/sync" "$HOME/.local/state/psql" "$HOME/.cache/zsh" "$HOME/.local/state/zsh" "$HOME/.local/state/python" "$HOME/.local/share/psql" "$HOME/.local/state/less" "$HOME/.local/share/bookmarks" "$HOME/src/work" "$HOME/.local/share/npm" "$HOME/.local/share/pyenv")
 
 # Cross-platform packages available in Arch repos
-pacman_packages=("zsh" "eza" "fzf" "fd" "ripgrep" "go" "delve" "stow" "bat" "docker" "kubectl" "github-cli" "imagemagick" "ffmpeg" "yazi" "p7zip" "poppler" "zoxide" "glow" "fx" "nodejs" "npm" "ninja" "cmake" "gettext" "curl" "pyenv" "newsboat" "tokei" "graphviz" "git-delta" "tmux" "hyperfine" "pandoc" "speedtest-cli" "helm" "yq" "i3-wm" "i3blocks" "i3status" "i3lock" "rofi" "dunst" "xorg-server" "xorg-xinit" "xorg-xmodmap" "alacritty" "ollama")
+pacman_packages=("zsh" "eza" "fzf" "fd" "ripgrep" "go" "delve" "stow" "bat" "docker" "kubectl" "github-cli" "imagemagick" "ffmpeg" "yazi" "p7zip" "poppler" "zoxide" "glow" "fx" "nodejs" "npm" "ninja" "cmake" "gettext" "curl" "pyenv" "newsboat" "tokei" "graphviz" "git-delta" "tmux" "hyperfine" "pandoc" "speedtest-cli" "helm" "yq" "i3-wm" "i3blocks" "i3status" "i3lock" "rofi" "dunst" "xorg-server" "xorg-xinit" "xorg-xmodmap" "alacritty" "ollama" "ttf-firacode-nerd")
 
 # AUR packages (will need yay or another AUR helper)
 aur_packages=("luacheck" "powerlevel10k-git" "espanso" "lastpass-cli" "jira-cli" "lazydocker" "overmind")
@@ -709,24 +709,6 @@ install_misc_dependencies() {
   curl -L https://github.com/schemaspy/schemaspy/releases/download/v6.2.4/schemaspy-6.2.4.jar \
     --output "$XDG_CODE_HOME"/schemaspy/schemaspy.jar
 
-  echo "Step 8b: Installing fonts from dotfiles..."
-
-  # Create fonts directory if it doesn't exist
-  mkdir -p "$HOME/.local/share/fonts"
-
-  # Copy font files from dotfiles (assuming dotfiles are already cloned)
-  if [[ -d "$XDG_CODE_HOME/dotfiles/fonts" ]]; then
-    echo "Copying font files..."
-    cp -r "$XDG_CODE_HOME/dotfiles/fonts"/* "$HOME/.local/share/fonts/"
-
-    # Refresh font cache
-    echo "Refreshing font cache..."
-    fc-cache -fv
-
-    echo "Step 8b: Finished installing fonts!"
-  else
-    echo "Step 8b: Font directory not found in dotfiles. Fonts will need to be installed manually."
-  fi
   echo "Step 8: Finished installing miscellaneous dependencies!"
 
 }
@@ -919,8 +901,7 @@ print_manual_steps() {
   echo "Step 15c: Log into gh cli and retrieve hidden gists"
   echo "To do this, use gh to pull down your gist containing the list of hidden gists, and run \`handle_all_gists <file>\`"
   echo "Or alternatively, run the \`retrieve_hidden_gists\` function after setting up gh auth"
-  echo "Step 15d: Install fonts manually (nerd fonts): pacman -S ttf-fira-code nerd-fonts-fira-code"
-  echo "Step 15e: Install GUI applications via AUR/Flatpak as desired:"
+  echo "Step 15d: Install GUI applications via AUR/Flatpak as desired:"
 
   gui_apps=("obsidian" "google-chrome" "slack-desktop" "postman-bin" "copyq")
   echo "        Available in AUR:"
