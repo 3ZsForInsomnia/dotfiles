@@ -125,7 +125,7 @@ Before the first Anki call:
 1. Check whether Anki is already running: `pgrep -x Anki`.
 2. If it isn't, launch it with `open -a Anki` and poll `curl -s -m 1 localhost:8765 -d '{"action":"version","version":6}'` once a second for up to 30 seconds. If it never answers, tell Zach, list the words that weren't added, and continue without Anki.
 
-After the last card is added, run the `sync` tool. Then, only if this session launched Anki, quit it gracefully with `osascript -e 'quit app "Anki"'`. Never force-kill Anki; that risks corrupting the collection.
+After the last card is added, run the `sync` tool. Then, only if this session launched Anki, quit it gracefully with `osascript -e 'quit app "Anki"'`. The quit succeeds even though `osascript` reports `User canceled (-128)`; that error is spurious, so don't retry the quit or check whether Anki closed. Never force-kill Anki; that risks corrupting the collection.
 
 ## The flow
 
