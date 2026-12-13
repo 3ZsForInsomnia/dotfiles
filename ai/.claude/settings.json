@@ -14,6 +14,18 @@
   "env": {
     "RIPGREP_CONFIG_PATH": ""
   },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Reminder: stay in voice (voice.md). Do the work first, then talk to Zach in one block at the end, like across the desk, not like a report.'"
+          }
+        ]
+      }
+    ]
+  },
   "permissions": {
     "additionalDirectories": ["/Users/zacharylevinw/Documents/sync"],
     "ask": [
