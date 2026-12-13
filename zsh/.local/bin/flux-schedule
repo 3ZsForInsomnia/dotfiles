@@ -1,0 +1,30 @@
+#!/usr/bin/env zsh
+#
+# flux-schedule - run f.lux only between two fixed times of day instead of
+# following sunset. Usage: flux-schedule <start HH:MM> <end HH:MM>
+#
+# Run by the com.user.flux-schedule launch agent at both times and at login.
+# It checks the clock on every run, so a run that fires late (after sleep) or
+# more than once still leaves f.lux in the right state.
+
+minutes_of_day() {
+  local parts=(${(s.:.)1})
+  echo $(( parts[1] * 60 + parts[2] ))
+}
+
+# The window wraps past midnight, e.g. 21:30 to 06:00.
+is_in_overnight_window() {
+  local now=$1 start=$2 end=$3
+  (( now >= start || now < end ))
+}
+
+start=$(minutes_of_day "${1:?usage: flux-schedule <start HH:MM> <end HH:MM>}")
+end=$(minutes_of_day "${2:?usage: flux-schedule <start HH:MM> <end HH:MM>}")
+now=$(minutes_of_day "$(date +%H:%M)")
+
+if is_in_overnight_window $now $start $end; then
+  open -g -a Flux
+else
+  # Doesn't launch f.lux when it isn't running.
+  osascript -e 'quit app "Flux"'
+fi
