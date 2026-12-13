@@ -33,3 +33,5 @@ base.yml
 # rules/) is tracked; projects/ (transcripts + memory) is not. Memory is backed
 # up separately to the private secrets repo via mksecret.
 claude/.claude/projects/
+/neovim/.config/nvim/spell/.utf-8.add
+/neovim/.config/nvim/spell/.utf-8.add.spl
