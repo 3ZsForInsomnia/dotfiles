@@ -8,7 +8,7 @@ paths_to_check=("$HOME/.cache" "$HOME/.local/state" "$HOME/.local/bin" "$HOME/.l
 pacman_packages=("zsh" "eza" "fzf" "fd" "ripgrep" "go" "delve" "stow" "bat" "docker" "kubectl" "github-cli" "imagemagick" "ffmpeg" "yazi" "p7zip" "poppler" "zoxide" "glow" "fx" "nodejs" "npm" "ninja" "cmake" "gettext" "curl" "pyenv" "newsboat" "tokei" "graphviz" "git-delta" "tmux" "hyperfine" "pandoc" "speedtest-cli" "helm" "yq" "i3-wm" "i3blocks" "i3status" "i3lock" "rofi" "dunst" "xorg-server" "xorg-xinit" "xorg-xmodmap" "alacritty" "ollama" "ttf-firacode-nerd")
 
 # AUR packages (will need yay or another AUR helper)
-aur_packages=("luacheck" "powerlevel10k-git" "espanso" "lastpass-cli" "jira-cli" "lazydocker" "overmind")
+aur_packages=("luacheck" "powerlevel10k-git" "espanso" "lastpass-cli" "lazydocker" "overmind")
 
 # Cross-platform GUI applications (some available as Flatpak/AUR)
 gui_applications=("copyq" "obsidian" "google-chrome" "slack-desktop" "postman-bin")
