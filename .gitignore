@@ -2,8 +2,8 @@
 .DS_Store
 .git/
 node_modules
-tags
-tags.*
+/tags
+/tags.*
 
 # Work stuff - automatically exclude files (with certain exceptions) that contain `work` in their filename
 # THIS IS IMPORTANT, DO NOT TOUCH
@@ -20,6 +20,8 @@ tags.*
 # Miscellaneous stuff that shouldn't be committed
 resurrect
 rss/.newsboat/cache.db
+# Skills Claude's desktop app syncs down from claude.ai; not ours to publish.
+ai/.config/skillz/core/synced/
 i3wm/.local/share/nvim
 linear-client/config
 *.zwc
