@@ -1,0 +1,12 @@
+#!/usr/bin/env zsh
+#
+# brew-upgrade - update Homebrew, upgrade everything it installed, and clean up
+# old versions. Run weekly by the com.user.brew-upgrade launch agent; safe to
+# run by hand any time. Pinned formulae (`brew pin <name>`) are left alone.
+
+# launchd starts jobs with a minimal PATH, so call brew by its full path.
+brew=/opt/homebrew/bin/brew
+
+print "== brew-upgrade $(date '+%Y-%m-%d %H:%M')"
+
+$brew update && $brew upgrade && $brew cleanup

@@ -505,15 +505,6 @@ install_homebrew() {
     exit 1;
   fi
 
-  ############################
-  # Brew Autoupdate          #
-  ############################
-
-  echo "Step 2: Installing and starting Homebrew autoupdate"
-
-  brew tap domt4/autoupdate;
-  brew autoupdate start;
-
   echo "Step 2: Finished setting up Homebrew!"
 }
 
@@ -795,6 +786,14 @@ setup_services() {
   else
     echo "Step 11a: ollama is not installed. Skipping ollama setup."
   fi
+
+  # The brew-upgrade script itself arrives with the stowed zsh package.
+  echo "Step 11b: Scheduling the weekly Homebrew upgrade..."
+  local brew_agent="com.user.brew-upgrade.plist"
+  mkdir -p "$HOME/Library/LaunchAgents"
+  ln -sf "$XDG_CODE_HOME/dotfiles/macos/Library/LaunchAgents/$brew_agent" "$HOME/Library/LaunchAgents/$brew_agent"
+  launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/$brew_agent"
+  echo "Step 11b: Finished scheduling the weekly Homebrew upgrade!"
 
   echo "Step 11: Finished setting up services!"
 }
