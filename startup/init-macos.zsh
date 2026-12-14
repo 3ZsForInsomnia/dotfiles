@@ -21,6 +21,7 @@ dotfiles_to_unstow=(
   ctags
   espanso
   git
+  macos
   neovim
   notes
   personal-scripts
@@ -320,7 +321,6 @@ run_all_steps() {
   unstow_dotfiles;
 
   set_macos_settings;
-  setup_services;
 
   print_manual_steps;
   print_macos_steps;
@@ -339,7 +339,6 @@ step_functions=(
   install_neovim
   unstow_dotfiles
   set_macos_settings
-  setup_services
   print_manual_steps
   print_macos_steps
   run_healthcheck
@@ -352,7 +351,7 @@ if [ $# -eq 0 ]; then
   fi
 
   for step_num in "$@"; do
-    if (( step_num >= 1 && step_num <= 14 )); then
+    if (( step_num >= 1 && step_num <= ${#step_functions} )); then
       echo "Executing Step $step_num..."
       ${step_functions[step_num-1]}
     else
@@ -379,14 +378,13 @@ show_steps() {
   echo "Step 8: Installing Neovim from source"
   echo "Step 9: Cloning dotfiles repo and unstowing dotfiles"
   echo "Step 10: Set MacOS settings that can be handled via CLI"
-  echo "Step 11: Setup services (ollama)"
   echo ""
   echo "At this point, the steps become manual and are broken up into two parts:"
   echo ""
-  echo "Step 12: Manual steps to complete setup"
-  echo "Step 13: Update MacOS settings (also manual)"
+  echo "Step 11: Manual steps to complete setup"
+  echo "Step 12: Update MacOS settings (also manual)"
   echo ""
-  echo "Step 14: Run healthcheck to see what failed"
+  echo "Step 13: Run healthcheck to see what failed"
   echo "And then you should be done!"
 
   show_help;
@@ -671,6 +669,9 @@ unstow_dotfiles() {
   if check_command_is_installed stow; then
     echo "Step 9b: Stow is installed, unstowing dotfiles..."
     cd dotfiles;
+    # Without this, stow links the whole LaunchAgents folder into the repo, and
+    # every app that installs an agent would write it into the dotfiles.
+    mkdir -p "$HOME/Library/LaunchAgents";
     unstowAll;
     echo "Step 9b: Finished unstowing dotfiles!"
   else
@@ -769,52 +770,24 @@ set_macos_settings() {
   echo "Note, you should probably restart your laptop after running this step."
 }
 
-setup_services() {
-  ############################
-  # Setup Services           #
-  ############################
-
-  echo "Step 11: Setting up services..."
-
-  echo "Step 11a: Starting ollama service..."
-
-  if check_command_is_installed ollama; then
-    echo "Step 11a: Starting ollama via brew services..."
-    brew services start ollama
-
-    echo "Step 11a: Finished setting up ollama!"
-  else
-    echo "Step 11a: ollama is not installed. Skipping ollama setup."
-  fi
-
-  # The brew-upgrade script itself arrives with the stowed zsh package.
-  echo "Step 11b: Scheduling the weekly Homebrew upgrade..."
-  local brew_agent="com.user.brew-upgrade.plist"
-  mkdir -p "$HOME/Library/LaunchAgents"
-  ln -sf "$XDG_CODE_HOME/dotfiles/macos/Library/LaunchAgents/$brew_agent" "$HOME/Library/LaunchAgents/$brew_agent"
-  launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/$brew_agent"
-  echo "Step 11b: Finished scheduling the weekly Homebrew upgrade!"
-
-  echo "Step 11: Finished setting up services!"
-}
 
 print_manual_steps() {
   ############################
   # Manual steps             #
   ############################
 
-  echo "Step 12: Manual steps to complete setup:"
-  echo "Step 12a: Log into Github and register ssh keys"
-  echo "Step 12b: Clone learning repo with SSH: cd \$XDG_CODE_HOME && git clone git@github.com:3ZsForInsomnia/learning.git"
-  echo "Step 12c: Log into gh cli and run script to pull hidden gists. There is a bash function included in this file that you can run to do this automatically once you have logged into gh"
+  echo "Step 11: Manual steps to complete setup:"
+  echo "Step 11a: Log into Github and register ssh keys"
+  echo "Step 11b: Clone learning repo with SSH: cd \$XDG_CODE_HOME && git clone git@github.com:3ZsForInsomnia/learning.git"
+  echo "Step 11c: Log into gh cli and run script to pull hidden gists. There is a bash function included in this file that you can run to do this automatically once you have logged into gh"
   echo "To do this, use gh to pull down your gist containing the list of hidden gists, and run \`handle_all_gists <file>\`"
   echo "Or alternatively, run the \`retrieve_hidden_gists\` function after setting up gh auth"
   echo ""
-  echo "Step 12d: Setup Obsidian sync"
-  echo "Step 12e: Log into Chrome, make it default web browser"
+  echo "Step 11d: Setup Obsidian sync"
+  echo "Step 11e: Log into Chrome, make it default web browser"
 
   other_apps=("Slack" "Postman" "Lastpass" "Lastpass Cli" "Tidal" "Copilot in Neovim")
-  echo "Step 12f: Log into each of these manually: "
+  echo "Step 11f: Log into each of these manually: "
   echo_each_element "${other_apps[@]}"
 }
 
@@ -823,13 +796,13 @@ print_macos_steps() {
   # MacOS Settings           #
   ############################
 
-  echo "Step 13: Update the following MacOS settings:"
-  echo "Step 13a: Set caps-lock to act as escape"
-  echo "Step 13b: Add Hebrew keyboard layout"
-  echo "Step 13c: Hide spotlight and siri from top bar"
-  echo "Step 13d: Turn off automatic display brightness"
-  echo "Step 13e: Turn off startup and interface sounds"
-  echo "Step 13f: Turn on Night shift and configure schedule"
+  echo "Step 12: Update the following MacOS settings:"
+  echo "Step 12a: Set caps-lock to act as escape"
+  echo "Step 12b: Add Hebrew keyboard layout"
+  echo "Step 12c: Hide spotlight and siri from top bar"
+  echo "Step 12d: Turn off automatic display brightness"
+  echo "Step 12e: Turn off startup and interface sounds"
+  echo "Step 12f: Turn on Night shift and configure schedule"
 }
 
 ############################
@@ -1174,9 +1147,9 @@ healthcheck() {
 }
 
 run_healthcheck() {
-  echo "Step 14: Running full health check..."
+  echo "Step 13: Running full health check..."
 
   healthcheck;
 
-  echo "Step 14: Finished checking for failed installations!"
+  echo "Step 13: Finished checking for failed installations!"
 }
