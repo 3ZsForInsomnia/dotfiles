@@ -80,11 +80,10 @@ echo_on_success() {
   fi
 }
 
-curl_this_gist() {
-  curl -L \
-  -H "Accept: application/vnd.github+json" \
-  -H "X-GitHub-Api-Version: 2022-11-28" \
-  https://api.github.com/gists/06976a1e2ae3f7f73814ec187e308d9a | jq -r '.files["init-macos.zsh"].content' > "$HOME/init-macos.zsh" && source "$HOME/init-macos.zsh"
+INIT_SCRIPT_URL="https://raw.githubusercontent.com/3ZsForInsomnia/dotfiles/main/startup/init-macos.zsh"
+
+curl_this_script() {
+  curl -fsSL "$INIT_SCRIPT_URL" > "$HOME/init-macos.zsh" && source "$HOME/init-macos.zsh"
 }
 
 check_command_is_installed() {
@@ -163,96 +162,6 @@ function unstowAll() {
     echo "Unstowing: $element..."
     unstow "$element"
   done
-}
-
-download_gist() {
-  local gist_id=$1
-  local destination_path=$2
-  local file_name=$3
-
-  # Check if gh command is available
-  if ! command -v gh &> /dev/null; then
-    echo "Error: gh CLI is not installed. Please install it from https://cli.github.com/."
-    return 1
-  fi
-
-  # Validate that both arguments are provided
-  if [[ -z "$gist_id" || -z "$destination_path" ]]; then
-    echo "Usage: download_gist <gist_id> <destination_path>"
-    return 1
-  fi
-
-  # Fetch the gist contents using the gh CLI
-  if ! gist_content=$(gh gist view "$gist_id" --files | awk '/: /{print $3}'); then
-    echo "Error: Failed to fetch gist. Please ensure the gist ID is correct."
-    return 1
-  fi
-
-  # Save the contents of the gist to the specified destination path
-  if echo "$gist_content" > "$destination_path"; then
-    echo "Gist $gist_id successfully saved to $destination_path"
-    return 0
-  else
-    echo "Error: Failed to write the gist contents to $destination_path"
-    return 1
-  fi
-}
-
-clone_gist_folder() {
-  local gist_id=$1
-  local destination_path=$2
-  local folder_name=$3
-
-  # Check if gh command is available
-  if ! command -v gh &>/dev/null; then
-    echo "Error: gh CLI is not installed. Please install it from https://cli.github.com/."
-    return 1
-  fi
-
-  # Validate that all arguments are provided
-  if [[ -z "$gist_id" || -z "$destination_path" || -z "$folder_name" ]]; then
-    echo "Usage: clone_gist_folder <gist_id> <destination_path> <folder_name>"
-    return 1
-  fi
-
-  # Create destination directory if it doesn't exist
-  mkdir -p "$destination_path"
-
-  # Create a temporary directory for cloning
-  local temp_dir=$(mktemp -d)
-
-  # Clone the gist to temp directory
-  if ! gh gist clone "$gist_id" "$temp_dir/gist_clone"; then
-    echo "Error: Failed to clone gist $gist_id"
-    rm -rf "$temp_dir"
-    return 1
-  fi
-
-  # Copy all files from the cloned gist to the destination
-  cp -r "$temp_dir/gist_clone/"* "$destination_path/"
-
-  # Clean up temp directory
-  rm -rf "$temp_dir"
-
-  echo "Gist $gist_id successfully cloned to $destination_path"
-  return 0
-}
-
-handle_all_gists() {
-  local file_path="$1"
-  while IFS=' ' read -r arg1 arg2 arg3; do
-    # Skip empty lines and comments
-    [[ -z "$arg1" || "$arg1" =~ ^# ]] && continue
-    
-    # Check if arg3 has a file extension (contains a dot) or ends with /
-    if [[ "$arg3" == *"."* ]]; then
-      # Single file gist
-      download_gist "$arg1" "$arg2" "$arg3"
-    else
-      # Multi-file gist (folder)
-      clone_gist_folder "$arg1" "$arg2" "$arg3"
-    fi
-  done < "$file_path"
 }
 
 check_if_file_or_folder_exists() {
@@ -363,7 +272,7 @@ if [ $# -eq 0 ]; then
 show_steps() {
   echo "It looks like you are setting up a new MacOS computer!"
   echo "The first thing to do is copy this file to your local filesytem run chmod +x {filename}.sh, and source it, as shown below"
-  echo 'curl -L -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" https://api.github.com/gists/06976a1e2ae3f7f73814ec187e308d9a | jq -r '\''.files["init-macos.zsh"].content'\'' > "~/init-macos.zsh" && chmod +x ~/init-macos.zsh && source "~/init-macos.zsh"'
+  echo "curl -fsSL $INIT_SCRIPT_URL > ~/init-macos.zsh && chmod +x ~/init-macos.zsh && source ~/init-macos.zsh"
   echo ""
   echo ""
   echo "This script can perform the following steps..."
@@ -698,32 +607,6 @@ unstow_dotfiles() {
   cd "$HOME";
 }
 
-retrieve_hidden_gists() {
-  ############################
-  # Retrieve hidden gists    #
-  ############################
-
-  echo "Step 10: Retrieving hidden gists..."
-
-  if check_command_is_installed gh; then
-    echo "gh CLI is installed, you will be able to load your hidden gists"
-  else
-    echo "gh CLI is not installed. Please install it or manually place your gists to complete this step"
-    exit 1
-  fi
-
-  if check_if_file_or_folder_exists "$HOME/hidden-gists.txt"; then
-    echo "Hidden gists file exists, continuing..."
-  else
-    echo "The hidden gists file does not exist. Please create it and run this script again. It must live at \"$HOME/hidden-gists.txt\""
-    exit 1
-  fi
-
-  handle_all_gists "$HOME/hidden-gists.txt"
-
-  echo "Step 10: Finished retrieving hidden gists!"
-}
-
 set_macos_settings() {
   ############################
   # Set MacOS settings       #
@@ -779,10 +662,7 @@ print_manual_steps() {
   echo "Step 11: Manual steps to complete setup:"
   echo "Step 11a: Log into Github and register ssh keys"
   echo "Step 11b: Clone learning repo with SSH: cd \$XDG_CODE_HOME && git clone git@github.com:3ZsForInsomnia/learning.git"
-  echo "Step 11c: Log into gh cli and run script to pull hidden gists. There is a bash function included in this file that you can run to do this automatically once you have logged into gh"
-  echo "To do this, use gh to pull down your gist containing the list of hidden gists, and run \`handle_all_gists <file>\`"
-  echo "Or alternatively, run the \`retrieve_hidden_gists\` function after setting up gh auth"
-  echo ""
+  echo "Step 11c: Restore secrets: cd \$XDG_CODE_HOME && git clone git@github.com:3ZsForInsomnia/secrets.git && mksecret restore"
   echo "Step 11d: Setup Obsidian sync"
   echo "Step 11e: Log into Chrome, make it default web browser"
 

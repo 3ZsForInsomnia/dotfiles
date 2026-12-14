@@ -95,11 +95,10 @@ echo_on_success() {
   fi
 }
 
-curl_this_gist() {
-  curl -L \
-    -H "Accept: application/vnd.github+json" \
-    -H "X-GitHub-Api-Version: 2022-11-28" \
-    https://api.github.com/gists/06976a1e2ae3f7f73814ec187e308d9a | jq -r '.files["init-arch.sh"].content' >"$HOME/init-arch.sh" && source "$HOME/init-arch.sh"
+INIT_SCRIPT_URL="https://raw.githubusercontent.com/3ZsForInsomnia/dotfiles/main/startup/init-arch.sh"
+
+curl_this_script() {
+  curl -fsSL "$INIT_SCRIPT_URL" >"$HOME/init-arch.sh" && source "$HOME/init-arch.sh"
 }
 
 check_command_is_installed() {
@@ -185,122 +184,6 @@ create_ssh_keys() {
   done
 }
 
-download_gist() {
-  local gist_id=$1
-  local destination_path=$2
-  local file_name=$3
-
-  # Check if gh command is available
-  if ! command -v gh &>/dev/null; then
-    echo "Error: gh CLI is not installed. Please install it from https://cli.github.com/."
-    return 1
-  fi
-
-  # Validate that both arguments are provided
-  if [[ -z "$gist_id" || -z "$destination_path" ]]; then
-    echo "Usage: download_gist <gist_id> <destination_path>"
-    return 1
-  fi
-
-  # Fetch the gist contents using the gh CLI
-  if ! gist_content=$(gh gist view "$gist_id" --files | awk '/: /{print $3}'); then
-    echo "Error: Failed to fetch gist. Please ensure the gist ID is correct."
-    return 1
-  fi
-
-  # Save the contents of the gist to the specified destination path
-  if echo "$gist_content" >"$destination_path"; then
-    echo "Gist $gist_id successfully saved to $destination_path"
-    return 0
-  else
-    echo "Error: Failed to write the gist contents to $destination_path"
-    return 1
-  fi
-}
-
-clone_gist_folder() {
-  local gist_id=$1
-  local destination_path=$2
-  local folder_name=$3
-
-  # Check if gh command is available
-  if ! command -v gh &>/dev/null; then
-    echo "Error: gh CLI is not installed. Please install it from https://cli.github.com/."
-    return 1
-  fi
-
-  # Validate that all arguments are provided
-  if [[ -z "$gist_id" || -z "$destination_path" || -z "$folder_name" ]]; then
-    echo "Usage: clone_gist_folder <gist_id> <destination_path> <folder_name>"
-    return 1
-  fi
-
-  # Create destination directory if it doesn't exist
-  mkdir -p "$destination_path"
-
-  # Create a temporary directory for cloning
-  local temp_dir=$(mktemp -d)
-
-  # Clone the gist to temp directory
-  if ! gh gist clone "$gist_id" "$temp_dir/gist_clone"; then
-    echo "Error: Failed to clone gist $gist_id"
-    rm -rf "$temp_dir"
-    return 1
-  fi
-
-  # Copy all files from the cloned gist to the destination
-  cp -r "$temp_dir/gist_clone/"* "$destination_path/"
-
-  # Clean up temp directory
-  rm -rf "$temp_dir"
-
-  echo "Gist $gist_id successfully cloned to $destination_path"
-  return 0
-}
-
-handle_all_gists() {
-  local file_path="$1"
-  while IFS=' ' read -r arg1 arg2 arg3; do
-    # Skip empty lines and comments
-    [[ -z "$arg1" || "$arg1" =~ ^# ]] && continue
-
-    # Check if arg3 has a file extension (contains a dot) or ends with /
-    if [[ "$arg3" == *"."* ]]; then
-      # Single file gist
-      download_gist "$arg1" "$arg2" "$arg3"
-    else
-      # Multi-file gist (folder)
-      clone_gist_folder "$arg1" "$arg2" "$arg3"
-    fi
-  done <"$file_path"
-}
-
-retrieve_hidden_gists() {
-  ############################
-  # Retrieve hidden gists    #
-  ############################
-
-  echo "Retrieving hidden gists..."
-
-  if check_command_is_installed gh; then
-    echo "gh CLI is installed, you will be able to load your hidden gists"
-  else
-    echo "gh CLI is not installed. Please install it or manually place your gists to complete this step"
-    return 1
-  fi
-
-  if check_if_file_or_folder_exists "$HOME/hidden-gists.txt"; then
-    echo "Hidden gists file exists, continuing..."
-  else
-    echo "The hidden gists file does not exist. Please create it and run this script again. It must live at \"$HOME/hidden-gists.txt\""
-    return 1
-  fi
-
-  handle_all_gists "$HOME/hidden-gists.txt"
-
-  echo "Finished retrieving hidden gists!"
-}
-
 alias unstow='stow --target=$HOME --ignore="\.zwc$"'
 function unstowAll() {
   cd "$XDG_CODE_HOME/dotfiles/"
@@ -377,7 +260,6 @@ run_all_steps() {
   generate_ssh_keys
   install_neovim
   unstow_dotfiles
-  retrieve_hidden_gists
 
   set_arch_settings
   setup_services
@@ -400,7 +282,6 @@ step_functions=(
   generate_ssh_keys
   install_neovim
   unstow_dotfiles
-  retrieve_hidden_gists
   set_arch_settings
   setup_services
   print_manual_steps
@@ -415,7 +296,7 @@ run_specific_steps() {
   fi
 
   for step_num in "$@"; do
-    if ((step_num >= 1 && step_num <= 17)); then
+    if ((step_num >= 1 && step_num <= ${#step_functions[@]})); then
       echo "Executing Step $step_num..."
       ${step_functions[step_num - 1]}
     else
@@ -427,7 +308,7 @@ run_specific_steps() {
 show_steps() {
   echo "It looks like you are setting up a new Arch Linux computer with i3wm!"
   echo "The first thing to do is copy this file to your local filesystem, make it executable, and source it, as shown below:"
-  echo 'curl -L -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" https://api.github.com/gists/06976a1e2ae3f7f73814ec187e308d9a | jq -r '\''.files["init-arch.sh"].content'\'' > "~/init-arch.sh" && chmod +x ~/init-arch.sh && source "~/init-arch.sh"'
+  echo "curl -fsSL $INIT_SCRIPT_URL > ~/init-arch.sh && chmod +x ~/init-arch.sh && source ~/init-arch.sh"
   echo ""
   echo ""
   echo "This script can perform the following steps..."
@@ -443,16 +324,15 @@ show_steps() {
   echo "Step 9: Creating SSH keys"
   echo "Step 10: Installing Neovim from source"
   echo "Step 11: Cloning dotfiles repo and unstowing dotfiles"
-  echo "Step 12: Retrieving hidden gists"
-  echo "Step 13: Set Arch/i3wm settings that can be handled via CLI"
-  echo "Step 14: Setup services (ollama)"
+  echo "Step 12: Set Arch/i3wm settings that can be handled via CLI"
+  echo "Step 13: Setup services (ollama)"
   echo ""
   echo "At this point, the steps become manual and are broken up into two parts:"
   echo ""
-  echo "Step 15: Manual steps to complete setup"
-  echo "Step 16: Update Arch/i3wm settings (also manual)"
+  echo "Step 14: Manual steps to complete setup"
+  echo "Step 15: Update Arch/i3wm settings (also manual)"
   echo ""
-  echo "Step 17: Run healthcheck to see what failed"
+  echo "Step 16: Run healthcheck to see what failed"
   echo "And then you should be done!"
 
   show_help
@@ -794,44 +674,18 @@ unstow_dotfiles() {
   cd "$HOME"
 }
 
-retrieve_hidden_gists() {
-  ############################
-  # Retrieve hidden gists    #
-  ############################
-
-  echo "Step 12: Retrieving hidden gists..."
-
-  if check_command_is_installed gh; then
-    echo "gh CLI is installed, you will be able to load your hidden gists"
-  else
-    echo "gh CLI is not installed. Please install it or manually place your gists to complete this step"
-    return 1
-  fi
-
-  if check_if_file_or_folder_exists "$HOME/hidden-gists.txt"; then
-    echo "Hidden gists file exists, continuing..."
-  else
-    echo "The hidden gists file does not exist. Please create it and run this script again. It must live at \"$HOME/hidden-gists.txt\""
-    return 1
-  fi
-
-  handle_all_gists "$HOME/hidden-gists.txt"
-
-  echo "Step 12: Finished retrieving hidden gists!"
-}
-
 set_arch_settings() {
   ############################
   # Set Arch/i3wm settings   #
   ############################
 
-  echo "Step 13: Setting Arch/i3wm settings that can be handled via CLI..."
+  echo "Step 12: Setting Arch/i3wm settings that can be handled via CLI..."
 
-  echo "Step 13a: Setting timezone..."
+  echo "Step 12a: Setting timezone..."
 
   sudo timedatectl set-timezone "$TIMEZONE"
 
-  echo "Step 13b: Enabling systemd services..."
+  echo "Step 12b: Enabling systemd services..."
 
   # Enable time synchronization
   sudo systemctl enable systemd-timesyncd
@@ -841,19 +695,19 @@ set_arch_settings() {
     sudo systemctl enable NetworkManager
   fi
 
-  echo "Step 13c: Setting screenshot save location..."
+  echo "Step 12c: Setting screenshot save location..."
 
   # Ensure screenshots directory exists
   mkdir -p "$SCREENSHOTS_DIR"
 
-  echo "Step 13d: Setting up xorg configuration..."
+  echo "Step 12d: Setting up xorg configuration..."
 
   # Create basic .xinitrc if it doesn't exist
   if [[ ! -f "$HOME/.xinitrc" ]]; then
     echo "exec i3" >"$HOME/.xinitrc"
   fi
 
-  echo "Step 13e: Setting zsh as default shell..."
+  echo "Step 12e: Setting zsh as default shell..."
 
   # Check if zsh is installed and set as default shell
   if command -v zsh >/dev/null 2>&1; then
@@ -863,7 +717,7 @@ set_arch_settings() {
   else
     echo "zsh is not installed. Skipping shell change."
   fi
-  echo "Step 13: Finished setting Arch/i3wm settings!"
+  echo "Step 12: Finished setting Arch/i3wm settings!"
   echo "Note: Most i3wm settings are handled by your dotfiles configuration."
   echo "You may want to reboot after completing all steps."
 }
@@ -873,21 +727,21 @@ setup_services() {
   # Setup Services           #
   ############################
 
-  echo "Step 14: Setting up services..."
+  echo "Step 13: Setting up services..."
 
-  echo "Step 14a: Starting ollama service..."
+  echo "Step 13a: Starting ollama service..."
 
   if check_command_is_installed ollama; then
-    echo "Step 14a: Starting and enabling ollama service..."
+    echo "Step 13a: Starting and enabling ollama service..."
     sudo systemctl enable ollama
     sudo systemctl start ollama
 
-    echo "Step 14a: Finished setting up ollama!"
+    echo "Step 13a: Finished setting up ollama!"
   else
-    echo "Step 14a: ollama is not installed. Skipping ollama setup."
+    echo "Step 13a: ollama is not installed. Skipping ollama setup."
   fi
 
-  echo "Step 14: Finished setting up services!"
+  echo "Step 13: Finished setting up services!"
 }
 
 print_manual_steps() {
@@ -895,24 +749,22 @@ print_manual_steps() {
   # Manual steps             #
   ############################
 
-  echo "Step 15: Manual steps to complete setup:"
-  echo "Step 15a: Log into Github and register ssh keys"
-  echo "Step 15b: Clone learning repo with SSH: cd \$XDG_CODE_HOME && git clone git@github.com:3ZsForInsomnia/learning.git"
-  echo "Step 15c: Log into gh cli and retrieve hidden gists"
-  echo "To do this, use gh to pull down your gist containing the list of hidden gists, and run \`handle_all_gists <file>\`"
-  echo "Or alternatively, run the \`retrieve_hidden_gists\` function after setting up gh auth"
-  echo "Step 15d: Install GUI applications via AUR/Flatpak as desired:"
+  echo "Step 14: Manual steps to complete setup:"
+  echo "Step 14a: Log into Github and register ssh keys"
+  echo "Step 14b: Clone learning repo with SSH: cd \$XDG_CODE_HOME && git clone git@github.com:3ZsForInsomnia/learning.git"
+  echo "Step 14c: Restore secrets: cd \$XDG_CODE_HOME && git clone git@github.com:3ZsForInsomnia/secrets.git && mksecret restore"
+  echo "Step 14d: Install GUI applications via AUR/Flatpak as desired:"
 
   gui_apps=("obsidian" "google-chrome" "slack-desktop" "postman-bin" "copyq")
   echo "        Available in AUR:"
   echo_each_element "${gui_apps[@]}"
 
   echo ""
-  echo "Step 15e: Set up display manager or configure startx"
-  echo "Step 15f: Configure audio (pulseaudio/pipewire)"
+  echo "Step 14e: Set up display manager or configure startx"
+  echo "Step 14f: Configure audio (pulseaudio/pipewire)"
 
   other_apps=("Lastpass" "Browser extensions" "Development tools specific to your workflow")
-  echo "Step 15g: Log into each of these manually: "
+  echo "Step 14g: Log into each of these manually: "
   echo_each_element "${other_apps[@]}"
 }
 
@@ -921,14 +773,14 @@ print_arch_steps() {
   # Arch/i3wm Settings       #
   ############################
 
-  echo "Step 16: Configure the following Arch/i3wm settings:"
-  echo "Step 16a: Configure display settings (xrandr/arandr for multi-monitor)"
-  echo "Step 16b: Set up input remapping (your dotfiles include input-remapper-2 config)"
-  echo "Step 16c: Configure systemd user services (copyq, redshift services are in your dotfiles)"
-  echo "Step 16d: Set up power management (tlp, powertop, or similar)"
-  echo "Step 16e: Configure firewall (ufw or iptables)"
-  echo "Step 16f: Set up backup solutions"
-  echo "Step 16g: Test i3wm keybindings and adjust as needed"
+  echo "Step 15: Configure the following Arch/i3wm settings:"
+  echo "Step 15a: Configure display settings (xrandr/arandr for multi-monitor)"
+  echo "Step 15b: Set up input remapping (your dotfiles include input-remapper-2 config)"
+  echo "Step 15c: Configure systemd user services (copyq, redshift services are in your dotfiles)"
+  echo "Step 15d: Set up power management (tlp, powertop, or similar)"
+  echo "Step 15e: Configure firewall (ufw or iptables)"
+  echo "Step 15f: Set up backup solutions"
+  echo "Step 15g: Test i3wm keybindings and adjust as needed"
   echo ""
   echo "Note: Your i3wm dotfiles should handle most theming, keybindings, and window management settings automatically."
 }
@@ -1185,9 +1037,9 @@ healthcheck() {
 }
 
 run_healthcheck() {
-  echo "Step 17: Running full health check..."
+  echo "Step 16: Running full health check..."
 
   healthcheck
 
-  echo "Step 17: Finished checking for failed installations!"
+  echo "Step 16: Finished checking for failed installations!"
 }
