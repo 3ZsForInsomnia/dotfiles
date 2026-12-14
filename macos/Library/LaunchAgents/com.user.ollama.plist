@@ -4,6 +4,13 @@
 <dict>
   <key>Label</key>
   <string>com.user.ollama</string>
+  <!--
+    One warm local model is shared by CodeCompanion and minuet.
+    OLLAMA_CONTEXT_LENGTH must match the num_ctx CodeCompanion requests
+    (M.local_num_ctx in neovim/.config/nvim/lua/config/codecompanion/models.lua),
+    or Ollama loads a second instance and runs out of memory. Flash attention and
+    the q8_0 KV cache keep the 16k window within the RAM budget.
+  -->
   <key>EnvironmentVariables</key>
   <dict>
     <key>OLLAMA_MODELS</key>

@@ -14,14 +14,15 @@
 -- `local_model` is a local (Ollama) model, used by CodeCompanion's inline
 -- strategy. The background strategy (chat titles) uses `title_model`, and
 -- minuet (code completion) uses `completion_model`. See plugins/ai.lua for the
--- adapter and startup config for the OLLAMA_* env vars.
+-- adapter, and macos/Library/LaunchAgents/com.user.ollama.plist (in dotfiles)
+-- for the Ollama server's OLLAMA_* settings.
 local M = {}
 
 -- Local model tuning. To swap the local model, change M.local_model (and, if the
 -- new model is a reasoning model, M.local_think). Nothing else needs to change.
 M.local_adapter = "local_llm"
 M.local_model = "codestral:22b-v0.1-q4_0"
-M.local_num_ctx = 16384 -- keep in sync with OLLAMA_CONTEXT_LENGTH (startup)
+M.local_num_ctx = 16384 -- keep in sync with OLLAMA_CONTEXT_LENGTH (com.user.ollama.plist)
 M.local_temperature = 0.2
 M.local_keep_alive = "10m"
 M.local_think = false
