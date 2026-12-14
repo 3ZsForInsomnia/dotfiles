@@ -1,4 +1,4 @@
-#compdef myJira jiraopen viewJiraTicket viewCurrentTicket viewUsersTickets assignTicket assignMe watchTicket commentOn moveTicketTo moveCurrentTicketTo moveCurrTicketToReview moveCurrTicketToQA moveCurrTicketToInProgress getConfluenceDoc
+#compdef myJira viewOpenTickets viewActiveTickets openTicket viewJiraTicket viewCurrentTicket viewUsersTickets assignTicket assignMe watchTicket commentOn moveTicketTo moveCurrentTicketTo moveCurrTicketToReview moveCurrTicketToQA moveCurrTicketToInProgress getConfluenceDoc
 
 # Completion for Jira CLI helper functions
 
@@ -15,6 +15,13 @@ _jira_statuses() {
   _describe 'jira status' statuses
 }
 
+# Board labels come from $JIRA_BOARD_LABELS (space-separated, in .env).
+_jira_labels() {
+  local -a labels
+  labels=(${=JIRA_BOARD_LABELS} all)
+  _describe 'board label' labels
+}
+
 _jira_completion() {
   local context state state_descr line
   typeset -A opt_args
@@ -23,8 +30,15 @@ _jira_completion() {
     myJira)
       _message 'List my open Jira issues'
       ;;
-    jiraopen)
-      _message 'List open Jira issues'
+    viewOpenTickets|viewActiveTickets)
+      _arguments \
+        '1:board label:_jira_labels' \
+        && return 0
+      ;;
+    openTicket)
+      _arguments \
+        '1:issue ID (defaults to the current branch):' \
+        && return 0
       ;;
     viewJiraTicket)
       _arguments \

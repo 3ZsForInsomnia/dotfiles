@@ -9,17 +9,14 @@ export jira_rev="Code Review"
 export jira_qa="QA Review"
 export jira_done="Done"
 
-# Issue link types
-export jira_relates=" relates to "
-export jira_blocks=" blocks "
-export jira_blocked_by=" is blocked by "
-export jira_depends_on=" depends on "
-export jira_fixes=" fixes "
-export jira_done_before=" has to be done before "
-export jira_done_after=" has to be done after "
+# Issue link types, as Jira names them from the linked ticket's side
+export jira_blocked_by="is blocked by"
+export jira_relates="relates to"
+
+# Moving a ticket into these statuses warns first if it has open blockers.
+jira_statuses_needing_unblocked=("$jira_doing" "$jira_rev")
 
 alias myJira='acli jira workitem search --jql "assignee = currentUser() AND statusCategory != Done ORDER BY updated DESC"'
-alias jiraopen='acli jira workitem search --jql "project in ($JIRA_PROJECTS) AND status = \"$jira_open\" ORDER BY updated DESC"'
 
 function _jira_ticket_from_branch() {
   local branch
@@ -45,6 +42,48 @@ function _jira_api() {
     "$JIRA_BASE_URL$endpoint"
 }
 
+# Runs a JQL search through the REST API, which (unlike acli) can return links.
+function _jira_search() {
+  local jql=$1
+  local fields=$2
+  local encoded_jql
+  encoded_jql=$(jq -rn --arg q "$jql" '$q | @uri')
+
+  _jira_api GET "/rest/api/3/search/jql?jql=$encoded_jql&fields=$fields&maxResults=100"
+}
+
+# jq: the linked tickets of one issue with a given link type, as key/status/summary.
+# Blockers that are already done are left out.
+_JIRA_LINKED_JQ='
+  [.fields.issuelinks[]?
+    | select(.type.inward == $link_type or .type.outward == $link_type)
+    | (.inwardIssue // .outwardIssue)
+    | select(($link_type != $blocked_by) or (.fields.status.statusCategory.key != "done"))
+    | "\(.key)\t\(.fields.status.name)\t\(.fields.summary)"]
+  | .[]'
+
+# Prints a ticket's linked tickets of one type, under a heading, if there are any.
+function _jira_print_links() {
+  local issue_json=$1
+  local link_type=$2
+  local heading=$3
+  local rows
+  rows=$(jq -r --arg link_type "$link_type" --arg blocked_by "$jira_blocked_by" "$_JIRA_LINKED_JQ" <<<"$issue_json")
+
+  [[ -z $rows ]] && return 0
+
+  print "\n$heading:"
+  column -t -s $'\t' <<<"$rows" | sed 's/^/  /'
+}
+
+function _jira_open_blockers() {
+  local issue_id=$1
+  local issue_json
+  issue_json=$(_jira_api GET "/rest/api/3/issue/$issue_id?fields=issuelinks") || return 1
+
+  jq -r --arg link_type "$jira_blocked_by" --arg blocked_by "$jira_blocked_by" "$_JIRA_LINKED_JQ" <<<"$issue_json"
+}
+
 function viewJiraTicket() {
   local issue_id=$1
 
@@ -53,8 +92,48 @@ function viewJiraTicket() {
     return 1
   fi
 
-  acli jira workitem view "$issue_id" --fields summary,status,assignee,description &&
-    acli jira workitem comment list --key "$issue_id" --limit 5 --order "-created"
+  acli jira workitem view "$issue_id" --fields summary,status,assignee,description || return 1
+
+  local issue_json
+  issue_json=$(_jira_api GET "/rest/api/3/issue/$issue_id?fields=issuelinks") || return 1
+  _jira_print_links "$issue_json" "$jira_blocked_by" "Blocked by (open)"
+  _jira_print_links "$issue_json" "$jira_relates" "Related"
+
+  print
+  acli jira workitem comment list --key "$issue_id" --limit 5 --order "-created"
+}
+
+# jq: one row per ticket, with its open blockers listed at the end.
+_JIRA_TICKET_ROWS_JQ='
+  .issues[]
+  | [.fields.issuelinks[]?
+      | select(.type.inward == $blocked_by and .inwardIssue and .inwardIssue.fields.status.statusCategory.key != "done")
+      | .inwardIssue.key] as $blockers
+  | [.key, .fields.status.name, (.fields.assignee.displayName // "-"), .fields.summary[0:60],
+     (if ($blockers | length) > 0 then "BLOCKED by " + ($blockers | join(", ")) else "" end)]
+  | @tsv'
+
+# Lists the project's tickets matching a status condition, filtered to a board's
+# label. The label defaults to $JIRA_BOARD_LABEL; "all" drops the filter.
+function _jira_list_tickets() {
+  local status_condition=$1
+  local label=${2:-$JIRA_BOARD_LABEL}
+  local jql="project in ($JIRA_PROJECTS) AND $status_condition"
+  [[ -n $label && $label != all ]] && jql+=" AND labels = \"$label\""
+
+  _jira_search "$jql ORDER BY updated DESC" "summary,status,assignee,issuelinks" |
+    jq -r --arg blocked_by "$jira_blocked_by" "$_JIRA_TICKET_ROWS_JQ" |
+    column -t -s $'\t'
+}
+
+# Usage: viewOpenTickets [label|all]
+function viewOpenTickets() {
+  _jira_list_tickets "status = \"$jira_open\"" "$1"
+}
+
+# Tickets that are underway: neither Open nor done. Usage: viewActiveTickets [label|all]
+function viewActiveTickets() {
+  _jira_list_tickets "statusCategory != Done AND status != \"$jira_open\"" "$1"
 }
 
 function viewCurrentTicket() {
@@ -62,6 +141,16 @@ function viewCurrentTicket() {
   ticket_id=$(_jira_ticket_from_branch) || return 1
 
   viewJiraTicket "$ticket_id"
+}
+
+# Opens a ticket in the browser; defaults to the current branch's ticket.
+function openTicket() {
+  local ticket_id=$1
+  if [[ -z $ticket_id ]]; then
+    ticket_id=$(_jira_ticket_from_branch) || return 1
+  fi
+
+  acli jira workitem view "$ticket_id" --web
 }
 
 function viewUsersTickets() {
@@ -141,7 +230,29 @@ function moveTicketTo() {
     return 1
   fi
 
+  _jira_confirm_unblocked "$issue_id" "$issue_status" || return 1
   acli jira workitem transition --key "$issue_id" --status "$issue_status" --yes
+}
+
+# Asks before moving a ticket with open blockers into a status that means work
+# is underway. Moves into other statuses, or of unblocked tickets, go through.
+function _jira_confirm_unblocked() {
+  local issue_id=$1
+  local issue_status=$2
+
+  (( ${jira_statuses_needing_unblocked[(Ie)$issue_status]} )) || return 0
+
+  local blockers
+  blockers=$(_jira_open_blockers "$issue_id") || return 1
+  [[ -z $blockers ]] && return 0
+
+  print "$issue_id is blocked by:"
+  column -t -s $'\t' <<<"$blockers" | sed 's/^/  /'
+  read -q "?Move it to $issue_status anyway? [y/N] "
+  local answer=$?
+  print
+
+  return $answer
 }
 
 # With no status, picks one of the common ones with fzf.
