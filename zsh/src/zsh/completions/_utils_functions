@@ -1,4 +1,4 @@
-#compdef backup extract mkcd killPort killProcess kp getProcessUsingPort isMacLinuxOrWin makeExecutable checkArgument default runThenReturn o b j lc lineCountForFolder seeCpu seeMemory shm sortProcsByFilesOpen toUpper createNotification
+#compdef backup extract mkcd killPort killProcess kp getProcessUsingPort isMacLinuxOrWin makeExecutable checkArgument default runThenReturn o b j jump lc lineCountForFolder seeCpu seeMemory shm sortProcsByFilesOpen toUpper createNotification
 
 # Utility functions completion
 
@@ -53,8 +53,9 @@ function _utils_complete_args() {
       return 0
       ;;
     
-    j)
-      # j (jump) - zshmarks bookmark names, each line of the file being "path|name"
+    # j is an alias for zshmarks' jump, and completion sees the expanded command
+    j|jump)
+      # Bookmark names, each line of the file being "path|name"
       local -a bookmarks
       local line
       [[ -r $BOOKMARKS_FILE ]] && for line in "${(@f)$(<$BOOKMARKS_FILE)}"; do
