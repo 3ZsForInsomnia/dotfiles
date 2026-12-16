@@ -74,6 +74,10 @@ bindkey "^[c" delete-word          # Alt+c (deletes word forward)
 
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#ff00ff,bg=cyan,bold,underline"
 export ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+# Bind autosuggest widgets once at load, not on every prompt; that rebinding was
+# most of the per-command lag. Run _zsh_autosuggest_bind_widgets after loading
+# anything that wraps widgets later.
+export ZSH_AUTOSUGGEST_MANUAL_REBIND=1
 
 source "$ZSH_CONFIG_DIR/source-things.zsh"
 

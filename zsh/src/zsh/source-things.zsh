@@ -3,7 +3,12 @@ source "$HOME/src/powerlevel10k/powerlevel10k.zsh-theme"
 source "$ZSH_CONFIG_DIR/.p10k.zsh"
 source "$ZSH_CONFIG_DIR/path-modifiers.zsh"
 source "$ZSH_CONFIG_DIR/.env"
-source "$HOME/.global-py/bin/activate"
+# What the global venv's bin/activate sets up, without sourcing it (it spawns
+# uname and rehashes). `deactivate` doesn't exist as a result.
+export VIRTUAL_ENV="$HOME/.global-py"
+export VIRTUAL_ENV_PROMPT=".global-py"
+export PATH="$VIRTUAL_ENV/bin:$PATH"
+unset PYTHONHOME
 
 source "$ZSH_CONFIG_DIR/tools/lazy-loading.zsh"
 source "$ZSH_CONFIG_DIR/tools/compile-large-files.zsh"
@@ -20,7 +25,7 @@ unset plugin_entry plugin_fields
 zsh-defer setup_deferred_env
 zsh-defer source "$ZSH_CONFIG_DIR/tools/reveal-alias.zsh"
 zsh-defer source "$ZSH_CONFIG_DIR/tools/help/zh.zsh"
-zsh-defer zsh_compile_with_cache
+zsh-defer zsh_compile_daily
 
 source "$ZSH_CONFIG_DIR/utils/index.zsh"
 source "$ZSH_CONFIG_DIR/aliases/index.zsh"
