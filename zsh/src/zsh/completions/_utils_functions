@@ -54,8 +54,13 @@ function _utils_complete_args() {
       ;;
     
     j)
-      # j (jump) - zshmarks bookmark
-      _directories
+      # j (jump) - zshmarks bookmark names, each line of the file being "path|name"
+      local -a bookmarks
+      local line
+      [[ -r $BOOKMARKS_FILE ]] && for line in "${(@f)$(<$BOOKMARKS_FILE)}"; do
+        bookmarks+=("${line##*|}:${line%|*}")
+      done
+      _describe 'bookmark' bookmarks
       return 0
       ;;
     
