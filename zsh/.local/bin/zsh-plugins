@@ -60,7 +60,7 @@ for_each_plugin() {
   local -a failed=()
   local entry
 
-  for entry in $ZSH_PLUGINS; do
+  for entry in $ZSH_PLUGINS $ZSH_PLUGINS_ON_DEMAND; do
     $action ${=entry} || failed+=("${entry%% *}")
   done
 
