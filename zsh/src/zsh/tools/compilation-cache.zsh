@@ -9,6 +9,8 @@ ZSH_COMP_CACHE_INDEX="$ZSH_COMP_CACHE_DIR/compilation-index"
 ZSH_COMP_CACHE_DEPS="$ZSH_COMP_CACHE_DIR/dependencies"
 
 # Configuration
+# Directories whose .zsh files get compiled: this config, and the cloned plugins.
+ZSH_COMP_ROOTS=("$ZSH_CONFIG_DIR" "$ZSH_PLUGINS_DIR")
 ZSH_COMP_SIZE_THRESHOLD=1024  # 1KB minimum for compilation
 ZSH_COMP_MAX_AGE=$((7 * 24 * 60 * 60))  # 7 days in seconds
 
@@ -26,7 +28,7 @@ function _zsh_comp_build_index() {
   local file size mtime
   
   # Find all .zsh files in config directory
-  zsh_files=($ZSH_CONFIG_DIR/**/*.zsh(N))
+  zsh_files=(${^ZSH_COMP_ROOTS}/**/*.zsh(N))
   
   for file in "${zsh_files[@]}"; do
     # Get file stats efficiently
@@ -209,7 +211,7 @@ function zsh_compile_clean() {
   local cleaned_count=0
   
   # Find all .zwc files
-  zwc_files=($ZSH_CONFIG_DIR/**/*.zwc(N))
+  zwc_files=(${^ZSH_COMP_ROOTS}/**/*.zwc(N))
   
   for zwc_file in "${zwc_files[@]}"; do
     local source_file="${zwc_file%.zwc}"
@@ -269,7 +271,7 @@ function zsh_compile_stats() {
     
     # Show recently compiled files
     local -a recent_zwc
-    recent_zwc=($ZSH_CONFIG_DIR/**/*.zwc(N.mh-1))  # Files modified in last hour
+    recent_zwc=(${^ZSH_COMP_ROOTS}/**/*.zwc(N.mh-1))  # Files modified in last hour
     if (( ${#recent_zwc[@]} > 0 )); then
       echo "   Recently compiled: ${#recent_zwc[@]} files"
     fi

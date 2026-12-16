@@ -9,6 +9,9 @@ export XDG_DATA_DIRS="$HOME/.local/data:$XDG_DATA_DIRS"
 export XDG_CODE_HOME=$HOME/src
 export ZSH_CONFIG_DIR="$XDG_CODE_HOME/zsh"
 export ZSH_PREVIEWS_DIR="$ZSH_CONFIG_DIR/previews"
+export ZSH_COMPDUMP="$XDG_CACHE_HOME/zsh/compdump"
+# Third-party zsh plugins, cloned by `zsh-plugins install` (see plugins.zsh)
+export ZSH_PLUGINS_DIR="$XDG_DATA_HOME/zsh/plugins"
 
 export POWERLEVEL9K_DISABLE_CONFIGURATION_WIZARD=true
 

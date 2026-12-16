@@ -650,6 +650,10 @@ unstow_dotfiles() {
     cd dotfiles
     unstowAll
     echo "Step 11b: Finished unstowing dotfiles!"
+
+    echo "Step 11b: Installing zsh plugins..."
+    "$HOME/.local/bin/zsh-plugins" install
+    echo "Step 11b: Finished installing zsh plugins!"
   else
     echo "Step 11b: Stow is not installed. We can continue and report on this later"
     export UNSTOW_FAILED=true

@@ -1,0 +1,96 @@
+#!/usr/bin/env zsh
+#
+# zsh-plugins - install or update the third-party zsh plugins listed in
+# $ZSH_CONFIG_DIR/plugins.zsh. Plugins live in $ZSH_PLUGINS_DIR; shell startup
+# only sources them, so this is the one place they get cloned or updated.
+#
+# Usage: zsh-plugins install   clone any plugin that isn't there yet
+#        zsh-plugins update    update every plugin (pinned ones go to their sha)
+#
+# Both end by deleting the completion dump, so the next shell rebuilds it and
+# picks up any completions the plugins added or changed.
+
+source "$ZSH_CONFIG_DIR/plugins.zsh"
+
+plugin_dir() { print -r -- "$ZSH_PLUGINS_DIR/$1" }
+
+# Checks out the pinned sha, or fast-forwards the branch when there is none.
+sync_plugin() {
+  local name=$1 branch=$2 sha=$3
+  local dir=$(plugin_dir "$name")
+
+  if [[ -n $sha ]]; then
+    git -C "$dir" fetch --quiet origin "$sha" && git -C "$dir" checkout --quiet "$sha"
+    return
+  fi
+
+  git -C "$dir" pull --quiet --ff-only origin "$branch"
+}
+
+install_plugin() {
+  local name=$1 repo=$2 branch=$3 sha=$5
+  local dir=$(plugin_dir "$name")
+
+  [[ -d $dir ]] && return 0
+
+  print "Installing $name..."
+  # A pinned sha needs history to check out, so only unpinned plugins clone shallow.
+  local -a depth=(--depth 1)
+  [[ -n $sha ]] && depth=()
+  git clone --quiet $depth --branch "$branch" "https://github.com/$repo.git" "$dir" || return 1
+  [[ -n $sha ]] && git -C "$dir" checkout --quiet "$sha"
+  return 0
+}
+
+update_plugin() {
+  local name=$1 branch=$3 sha=$5
+
+  if [[ ! -d $(plugin_dir "$name") ]]; then
+    print "Skipping $name: not installed (run zsh-plugins install)"
+    return 0
+  fi
+
+  print "Updating $name..."
+  sync_plugin "$name" "$branch" "$sha"
+}
+
+# Runs one action for every plugin, and reports the ones that failed.
+for_each_plugin() {
+  local action=$1
+  local -a failed=()
+  local entry
+
+  for entry in $ZSH_PLUGINS; do
+    $action ${=entry} || failed+=("${entry%% *}")
+  done
+
+  (( ${#failed} )) && print -u2 "Failed: ${failed[*]}"
+  (( ${#failed} == 0 ))
+}
+
+clear_completion_dump() {
+  rm -f "$ZSH_COMPDUMP" "$ZSH_COMPDUMP.zwc"
+}
+
+case $1 in
+  install)
+    mkdir -p "$ZSH_PLUGINS_DIR"
+    for_each_plugin install_plugin
+    result=$?
+    clear_completion_dump
+    exit $result
+    ;;
+  update)
+    for_each_plugin update_plugin
+    result=$?
+    clear_completion_dump
+    exit $result
+    ;;
+  -h|--help)
+    print "Usage: zsh-plugins install|update"
+    ;;
+  *)
+    print -u2 "Usage: zsh-plugins install|update"
+    exit 1
+    ;;
+esac

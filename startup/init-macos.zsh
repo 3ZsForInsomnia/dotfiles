@@ -583,6 +583,10 @@ unstow_dotfiles() {
     mkdir -p "$HOME/Library/LaunchAgents";
     unstowAll;
     echo "Step 9b: Finished unstowing dotfiles!"
+
+    echo "Step 9b: Installing zsh plugins..."
+    "$HOME/.local/bin/zsh-plugins" install
+    echo "Step 9b: Finished installing zsh plugins!"
   else
     echo "Step 9b: Stow is not installed. We can continue and report on this later"
     export UNSTOW_FAILED=true
