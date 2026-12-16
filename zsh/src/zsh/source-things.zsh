@@ -20,7 +20,6 @@ unset plugin_entry plugin_fields
 zsh-defer setup_deferred_env
 zsh-defer source "$ZSH_CONFIG_DIR/tools/reveal-alias.zsh"
 zsh-defer source "$ZSH_CONFIG_DIR/tools/help/zh.zsh"
-zsh-defer eval "$(zoxide init zsh)"
 zsh-defer zsh_compile_with_cache
 
 source "$ZSH_CONFIG_DIR/utils/index.zsh"

@@ -5,7 +5,7 @@
 paths_to_check=("$HOME/.cache" "$HOME/.local/state" "$HOME/.local/bin" "$HOME/.local/share" "$HOME/.config" "$HOME/.local/bin" "$HOME/src" "$HOME/Downloads/slack" "$HOME/Downloads/postman" "$HOME/Pictures/screenshots" "$HOME/Documents/test data" "$HOME/Documents/sync" "$HOME/.local/state/psql" "$HOME/.cache/zsh" "$HOME/.local/state/zsh" "$HOME/.local/state/python" "$HOME/.local/share/psql" "$HOME/.local/state/less" "$HOME/.local/share/bookmarks" "$HOME/src/work" "$HOME/.local/share/npm" "$HOME/.local/share/pyenv")
 
 # Cross-platform packages available in Arch repos
-pacman_packages=("zsh" "eza" "fzf" "fd" "ripgrep" "go" "delve" "stow" "bat" "docker" "kubectl" "github-cli" "imagemagick" "ffmpeg" "yazi" "p7zip" "poppler" "zoxide" "glow" "fx" "nodejs" "npm" "ninja" "cmake" "gettext" "curl" "pyenv" "newsboat" "tokei" "graphviz" "git-delta" "tmux" "hyperfine" "pandoc" "speedtest-cli" "helm" "yq" "i3-wm" "i3blocks" "i3status" "i3lock" "rofi" "dunst" "xorg-server" "xorg-xinit" "xorg-xmodmap" "alacritty" "ollama" "ttf-firacode-nerd")
+pacman_packages=("zsh" "eza" "fzf" "fd" "ripgrep" "go" "delve" "stow" "bat" "docker" "kubectl" "github-cli" "imagemagick" "ffmpeg" "yazi" "p7zip" "poppler" "glow" "fx" "nodejs" "npm" "ninja" "cmake" "gettext" "curl" "pyenv" "newsboat" "tokei" "graphviz" "git-delta" "tmux" "hyperfine" "pandoc" "speedtest-cli" "helm" "yq" "i3-wm" "i3blocks" "i3status" "i3lock" "rofi" "dunst" "xorg-server" "xorg-xinit" "xorg-xmodmap" "alacritty" "ollama" "ttf-firacode-nerd")
 
 # AUR packages (will need yay or another AUR helper)
 aur_packages=("luacheck" "powerlevel10k-git" "espanso" "lastpass-cli" "lazydocker" "overmind")

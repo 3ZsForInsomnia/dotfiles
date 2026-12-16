@@ -54,7 +54,7 @@ function _utils_complete_args() {
       ;;
     
     j)
-      # j (jump) - likely directory names for z/zoxide
+      # j (jump) - zshmarks bookmark
       _directories
       return 0
       ;;
@@ -87,7 +87,7 @@ function _utils_functions() {
     'runThenReturn:Run command and return to original directory'
     'o:Open file/directory'
     'b:Go back to previous directory'
-    'j:Jump to directory (z/zoxide)'
+    'j:Jump to a bookmarked directory (zshmarks)'
     'lc:Count lines in folder'
     'lineCountForFolder:Count lines in folder'
     'seeCpu:Show CPU usage'

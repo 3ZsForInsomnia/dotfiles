@@ -25,7 +25,7 @@ function _search_fzf() {
     'fzp:FZF file preview'
     'fzv:Find file with FZF and open in Neovim'
     'fzo:Find file with FZF and open with default app'
-    'fzz:FZF with z (directory jumper)'
+    'fzz:FZF multi-select with file preview'
   )
 
   # Show command descriptions
