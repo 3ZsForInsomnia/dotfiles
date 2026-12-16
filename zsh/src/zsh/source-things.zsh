@@ -11,7 +11,7 @@ source "$ZSH_CONFIG_DIR/tools/compile-large-files.zsh"
 source "$ZSH_CONFIG_DIR/plugins.zsh"
 
 # zsh-defer is already loaded above; the rest load after the first prompt.
-for plugin_entry in "${ZSH_PLUGINS[2,-1]}"; do
+for plugin_entry in "${(@)ZSH_PLUGINS[2,-1]}"; do
   plugin_fields=(${=plugin_entry})
   zsh-defer source "$ZSH_PLUGINS_DIR/${plugin_fields[1]}/${plugin_fields[4]}"
 done
