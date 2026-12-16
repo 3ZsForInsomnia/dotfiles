@@ -1,0 +1,15 @@
+# Packages for the global venv at ~/.global-py, built on uv's own Python 3.13
+# so Homebrew's Python upgrades can't break it. Rebuild with:
+#   uv venv --clear --managed-python --python 3.13 ~/.global-py
+#   uv pip install --python ~/.global-py/bin/python -r global-python-requirements.txt
+skillz @ git+https://github.com/3ZsForInsomnia/skillz.git
+yamllint
+ruff
+pytest
+typer
+tiktoken
+openai
+mcp
+fastmcp-slim
+fastapi[standard]
+tree-sitter-language-pack

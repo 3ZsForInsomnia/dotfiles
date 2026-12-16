@@ -16,7 +16,7 @@ gui_applications=("copyq" "obsidian" "google-chrome" "slack-desktop" "postman-bi
 npm_packages_to_install=("eslint_d" "@fsouza/prettierd" "jsonlint" "nx@latest" "commitizen" "markdownlint" "@bytebase/dbhub" "nx-mcp@latest" "task-master-ai" "@johnlindquist/worktree" "anki-mcp-http" "@mermaid-js/mermaid-cli" "obsidian-headless")
 
 # All Python packages to install in global venv
-python_packages_to_install=("yamllint" "shell-gpt" "datadog" "skillz @ git+https://github.com/3ZsForInsomnia/skillz.git")
+PYTHON_REQUIREMENTS_URL="https://raw.githubusercontent.com/3ZsForInsomnia/dotfiles/main/startup/global-python-requirements.txt"
 
 stowed_folder_locations=("$HOME/.config/bat" "$HOME/.config/ctags" "$HOME/.config/espanso" "$HOME/.config/git" "$HOME/.config/luacheck" "$HOME/.config/nvim" "$HOME/.local/bin/notes" "$HOME/.config/newsboat" "$HOME/.local/bin/8ball" "$HOME/.config/silicon" "$HOME/.config/ripgrep" "$HOME/.config/wezterm" "$HOME/.config/yazi" "$HOME/.zsh" "$HOME/.config/i3" "$HOME/.config/dunst" "$HOME/.config/rofi" "$HOME/.config/systemd" "$HOME/.icons" "$HOME/.Xmodmap" "$HOME/.XCompose")
 
@@ -560,18 +560,20 @@ create_global_python_venv() {
   # Create global venv if it doesn't exist
   if [[ ! -d "$HOME/.global-py" ]]; then
     echo "Step 7b: Creating ~/.global-py venv..."
-    uv venv "$HOME/.global-py"
+    # uv's own Python, so system Python upgrades can't break the venv
+    uv venv --managed-python --python 3.13 "$HOME/.global-py"
   else
     echo "Step 7b: ~/.global-py venv already exists, continuing..."
   fi
 
   echo "Step 7c: Installing Python packages in global venv..."
 
-  # Install packages using uv with the global venv
-  for package in "${python_packages_to_install[@]}"; do
-    echo "Installing $package..."
-    uv pip install --python "$HOME/.global-py/bin/python" "$package"
-  done
+  # The dotfiles aren't cloned yet at this step, so fetch the list directly
+  local requirements_file
+  requirements_file=$(mktemp)
+  curl -fsSL "$PYTHON_REQUIREMENTS_URL" -o "$requirements_file" &&
+    uv pip install --python "$HOME/.global-py/bin/python" -r "$requirements_file"
+  rm -f "$requirements_file"
 
   echo "Step 7: Finished creating global Python venv and installing packages!"
 }
@@ -861,12 +863,15 @@ healthcheck() {
 
     # Check if packages are installed in the global venv
     PYTHON_FAILED_PACKAGES=()
-    for package in "${python_packages_to_install[@]}"; do
-      local package_name="${package%% @ *}"
-      if ! "$HOME/.global-py/bin/python" -m pip list | grep -q "^$package_name "; then
-        PYTHON_FAILED_PACKAGES+=("$package")
+    local requirement package_name
+    while read -r requirement; do
+      [[ -z "$requirement" || "$requirement" == \#* ]] && continue
+      # The name ends at the first space, @, version operator, or [extras]
+      package_name="${requirement%%[ @=<>[]*}"
+      if ! uv pip show --python "$HOME/.global-py/bin/python" "$package_name" >/dev/null 2>&1; then
+        PYTHON_FAILED_PACKAGES+=("$package_name")
       fi
-    done
+    done <"$XDG_CODE_HOME/dotfiles/startup/global-python-requirements.txt"
 
     if ((${#PYTHON_FAILED_PACKAGES[@]} > 0)); then
       echo "  These Python packages failed to install in global venv: "
