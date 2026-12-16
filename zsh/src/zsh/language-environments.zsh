@@ -6,7 +6,12 @@
 # Java               #
 ######################
 
-export JAVA_HOME="/opt/homebrew/opt/openjdk@17/bin"
+# The JDK root; tools add /bin themselves, and path-modifiers.zsh puts it on PATH.
+if [[ $OSTYPE == darwin* ]]; then
+  export JAVA_HOME="/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home"
+else
+  export JAVA_HOME="/usr/lib/jvm/default"
+fi
 export JARS="$XDG_CODE_HOME/java_jars"
 export SCHEMASPY_LOCATION="$JARS/schemaspy/schemaspy.jar"
 export POSTGRES_JDBC_LOCATION="$JARS/postgres/postgres.jar"

@@ -4,34 +4,18 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-export ZSH_COMPDUMP="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/compdump"
 export ZSH_CACHE_DIR="$XDG_CACHE_HOME/zsh/zcompcache"
 
-fpath=("$ZSH_CONFIG_DIR/completions" $ZSH_CONFIG_DIR/completions/*(N/) "~/.zfunc" $fpath)
+fpath=("$ZSH_CONFIG_DIR/completions" $ZSH_CONFIG_DIR/completions/*(N/) $fpath)
 zmodload zsh/complist
 skip_global_compinit=1
 autoload -Uz is-at-least
 
 autoload -Uz compinit
-# Aggressive compaudit caching for performance (eliminates 17ms/55% of startup time)
-# Use -C (skip security check) by default, run compaudit occasionally in background
+# -C reads the existing dump without checking for new completion files or
+# running compaudit. `zsh-plugins` and `reload-completions` delete the dump when
+# completions change, so the next compinit rebuilds it.
 compinit -C -d "${ZSH_COMPDUMP}"
-
-# Run compaudit in background occasionally (weekly or when completion files change)
-{
-  # Only run compaudit if cache is old or doesn't exist
-  local compaudit_cache="$ZSH_CACHE_DIR/compaudit-check"
-  local cache_age_limit=$((7 * 24 * 60 * 60))  # 1 week in seconds
-  
-  if [[ ! -f "$compaudit_cache" ]] || 
-     (( $(date +%s) - $(stat -f %m "$compaudit_cache" 2>/dev/null || echo 0) > cache_age_limit )); then
-    # Run compaudit and cache results
-    mkdir -p "$ZSH_CACHE_DIR"
-    compaudit > "$compaudit_cache" 2>&1
-    # Touch the cache file to update timestamp
-    touch "$compaudit_cache"
-  fi
-} &!
 
 export HISTFILE="$XDG_STATE_HOME/zsh/history"
 export HISTSIZE=1000000000
@@ -123,8 +107,8 @@ zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*' 'l:
 # Show descriptions on separate line
 zstyle ':completion:*' auto-description 'specify: %d'
 
-# Force reload completions (useful for testing)
-alias reload-completions='autoload -U compinit && compinit'
+# Rebuilds the completion dump, picking up new or changed completion files
+alias reload-completions='rm -f "$ZSH_COMPDUMP" "$ZSH_COMPDUMP.zwc" && autoload -U compinit && compinit -d "$ZSH_COMPDUMP"'
 
 # Load help system
 zsh-defer source "$ZSH_CONFIG_DIR/tools/help/main.zsh" 2>/dev/null

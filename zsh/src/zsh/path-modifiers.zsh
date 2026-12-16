@@ -55,10 +55,9 @@ export JIRA_BROWSER="google-chrome"
 typeset -U path # Ensures unique entries
 path=(
   "$ASDF_DATA_DIR/shims"
-  "$JAVA_HOME"
+  "$JAVA_HOME/bin"
   "/opt/homebrew/bin"
   "$GOPATH/bin"
-  "/Applications/WezTerm.app/Contents/MacOS"
   "$CARGO_HOME/bin"
   "$XDG_BIN_HOME"
   "$PYENV_ROOT/bin"
