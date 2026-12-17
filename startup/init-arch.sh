@@ -11,16 +11,16 @@ pacman_packages=("zsh" "eza" "fzf" "fd" "ripgrep" "go" "delve" "stow" "bat" "doc
 aur_packages=("luacheck" "powerlevel10k-git" "espanso" "lastpass-cli" "lazydocker" "overmind")
 
 # Cross-platform GUI applications (some available as Flatpak/AUR)
-gui_applications=("copyq" "obsidian" "google-chrome" "slack-desktop" "postman-bin")
+gui_applications=("copyq" "obsidian" "google-chrome" "postman-bin")
 
-npm_packages_to_install=("eslint_d" "@fsouza/prettierd" "jsonlint" "nx@latest" "commitizen" "markdownlint" "@bytebase/dbhub" "nx-mcp@latest" "task-master-ai" "@johnlindquist/worktree" "anki-mcp-http" "@mermaid-js/mermaid-cli" "obsidian-headless")
+npm_packages_to_install=("eslint_d" "@fsouza/prettierd" "jsonlint" "nx@latest" "commitizen" "markdownlint" "@bytebase/dbhub" "nx-mcp@latest" "task-master-ai" "anki-mcp-http" "@mermaid-js/mermaid-cli" "obsidian-headless")
 
 # All Python packages to install in global venv
 PYTHON_REQUIREMENTS_URL="https://raw.githubusercontent.com/3ZsForInsomnia/dotfiles/main/startup/global-python-requirements.txt"
 
-stowed_folder_locations=("$HOME/.config/bat" "$HOME/.config/ctags" "$HOME/.config/espanso" "$HOME/.config/git" "$HOME/.config/luacheck" "$HOME/.config/nvim" "$HOME/.local/bin/notes" "$HOME/.config/newsboat" "$HOME/.local/bin/8ball" "$HOME/.config/silicon" "$HOME/.config/ripgrep" "$HOME/.config/wezterm" "$HOME/.config/yazi" "$HOME/.zsh" "$HOME/.config/i3" "$HOME/.config/dunst" "$HOME/.config/rofi" "$HOME/.config/systemd" "$HOME/.icons" "$HOME/.Xmodmap" "$HOME/.XCompose")
+stowed_folder_locations=("$HOME/.config/bat" "$HOME/.config/ctags" "$HOME/.config/espanso" "$HOME/.config/git" "$HOME/.config/luacheck" "$HOME/.config/nvim" "$HOME/.local/bin/notes" "$HOME/.config/newsboat" "$HOME/.local/bin/8ball" "$HOME/.config/silicon" "$HOME/.config/ripgrep" "$HOME/.config/wezterm" "$HOME/.config/yazi" "$HOME/src/zsh" "$HOME/.config/i3" "$HOME/.config/dunst" "$HOME/.config/rofi" "$HOME/.config/systemd" "$HOME/.icons" "$HOME/.Xmodmap" "$HOME/.XCompose")
 
-installed_applications=("postman" "obsidian" "google-chrome" "slack" "copyq")
+installed_applications=("postman" "obsidian" "google-chrome" "copyq")
 
 dotfiles_to_unstow=(
   ctags
@@ -761,7 +761,7 @@ print_manual_steps() {
   echo "Step 14c: Restore secrets: cd \$XDG_CODE_HOME && git clone git@github.com:3ZsForInsomnia/secrets.git && mksecret restore"
   echo "Step 14d: Install GUI applications via AUR/Flatpak as desired:"
 
-  gui_apps=("obsidian" "google-chrome" "slack-desktop" "postman-bin" "copyq")
+  gui_apps=("obsidian" "google-chrome" "postman-bin" "copyq")
   echo "        Available in AUR:"
   echo_each_element "${gui_apps[@]}"
 

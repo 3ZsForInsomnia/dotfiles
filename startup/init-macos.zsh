@@ -6,16 +6,16 @@ paths_to_check=("$HOME/.cache" "$HOME/.local/state" "$HOME/.local/bin" "$HOME/.l
 
 brew_taps="espanso/espanso atlassian/homebrew-acli datadog-labs/pack"
 brew_packages=("eza" "fzf" "fd" "ripgrep" "go" "delve" "stow" "powerlevel10k" "luacheck" "bat" "docker" "kubernetes-cli" "lazydocker" "gh" "imagemagick" "ffmpeg" "yazi" "sevenzip" "poppler" "glow" "fx" "node" "luarocks" "ninja" "cmake" "gettext" "curl" "pyenv" "newsboat" "espanso" "tokei" "graphviz" "git-delta" "tmux" "overmind" "pngpaste" "hyperfine" "pandoc" "speedtest-cli" "helm" "yq" "ollama" "acli" "copilot-cli" "bear" "datadog-labs/pack/pup" "htop" "arduino-cli")
-brew_packages_with_cask=("witch" "obsidian" "google-chrome" "slack" "postman" "font-fira-code-nerd-font" "font-symbols-only-nerd-font" "lastpass-cli" "maccy" "ghostty")
+brew_packages_with_cask=("witch" "obsidian" "google-chrome" "postman" "font-fira-code-nerd-font" "font-symbols-only-nerd-font" "lastpass-cli" "maccy" "ghostty")
 
-npm_packages_to_install=("eslint_d" "@fsouza/prettierd" "jsonlint" "nx@latest" "commitizen" "markdownlint" "@bytebase/dbhub" "nx-mcp@latest" "task-master-ai" "@johnlindquist/worktree" "anki-mcp-http" "@mermaid-js/mermaid-cli" "obsidian-headless")
+npm_packages_to_install=("eslint_d" "@fsouza/prettierd" "jsonlint" "nx@latest" "commitizen" "markdownlint" "@bytebase/dbhub" "nx-mcp@latest" "task-master-ai" "anki-mcp-http" "@mermaid-js/mermaid-cli" "obsidian-headless")
 
 # All Python packages to install in global venv
 PYTHON_REQUIREMENTS_URL="https://raw.githubusercontent.com/3ZsForInsomnia/dotfiles/main/startup/global-python-requirements.txt"
 
-stowed_folder_locations=("$HOME/.config/bat" "$HOME/.config/ctags" "$HOME/.config/espanso" "$HOME/.config/git" "$HOME/.config/luacheck" "$HOME/.config/nvim" "$HOME/.local/bin/notes" "$HOME/.config/newsboat" "$HOME/.local/bin/8ball" "$HOME/.config/silicon" "$HOME/.config/ripgrep" "$HOME/.config/wezterm" "$HOME/.config/yazi" "$HOME/.zsh")
+stowed_folder_locations=("$HOME/.config/bat" "$HOME/.config/ctags" "$HOME/.config/espanso" "$HOME/.config/git" "$HOME/.config/luacheck" "$HOME/.config/nvim" "$HOME/.local/bin/notes" "$HOME/.config/newsboat" "$HOME/.local/bin/8ball" "$HOME/.config/silicon" "$HOME/.config/ripgrep" "$HOME/.config/wezterm" "$HOME/.config/yazi" "$HOME/src/zsh")
 
-installed_applications=("postman" "obsidian" "google-chrome" "wezterm" "espanso" "slack")
+installed_applications=("postman" "obsidian" "google-chrome" "wezterm" "espanso")
 
 dotfiles_to_unstow=(
   ctags
@@ -101,8 +101,8 @@ check_brew_installed() {
   BREW_FAILED_PACKAGES=()
 
   for package in "${packages[@]}"; do            # Iterate over each package name
-    # Check if the package is installed
-    if ! brew list | grep -q "${package}"; then
+    # brew list shows tap packages (owner/tap/name) by their bare name
+    if ! brew list | grep -q "${package##*/}"; then
       BREW_FAILED_PACKAGES+=("$package")         # Add missing packages to the array
     fi
   done
@@ -190,7 +190,8 @@ check_if_applications_installed() {
 
   for application in "${applications[@]}"; do
     application_lower="${(L)application}"
-    if ! ls /Applications | grep -qi "^.*${application_lower}.*$"; then
+    # Cask names are hyphenated (google-chrome); app bundles use spaces (Google Chrome.app)
+    if ! ls /Applications | grep -qi "${application_lower//-/ }"; then
       APPLICATIONS_NOT_INSTALLED+=("$application_lower")
     fi
   done
@@ -866,34 +867,23 @@ healthcheck() {
   fi
 
   echo_on_verbose "Checking ssh keys..."
-  for key_name in "${ssh_keys_to_create[@]}"; do
-    # Convert key name to lowercase
-    lower_case_key="${key_name:l}"
-
-    # Initialize found_files array
-    found_files=()
-
-    # Use nullglob to ensure no errors if no files are found
-    setopt nullglob
-    found_files=(~/.ssh/*"${lower_case_key}"*)
-    unsetopt nullglob
-
-    # Check number of matching files
-    if (( ${#found_files[@]} == 0 )); then
-      echo "    No SSH files found for ${key_name}."
-      (( did_anything_fail++ ))
-    elif (( ${#found_files[@]} == 1 )); then
-      echo_on_success "    Found SSH file for ${key_name}: ${found_files[1]##*/}"
-    else
-      echo "    Multiple SSH files found for ${key_name}:"
-      echo_each_element "${found_files[@]}";
-      (( did_anything_fail++ ))
-    fi
-  done
+  # Any private key counts: keys made by hand keep ssh-keygen's default names
+  local -a private_keys=(~/.ssh/id_*(N))
+  private_keys=(${private_keys:#*.pub})
+  if (( ${#private_keys} == 0 )); then
+    echo "    No SSH private keys found in ~/.ssh."
+    (( did_anything_fail++ ))
+  else
+    echo_on_success "    Found SSH keys: ${(j:, :)${private_keys[@]##*/}}"
+  fi
 
   echo_on_verbose "Checking if MacOS settings were set..."
-  background_file=$(osascript -e 'tell app "finder" to get posix path of (get desktop picture as alias)')
-  if [[ "$background_file" == "/System/Library/Desktop Pictures/Solid Colors/Black.png" ]]; then
+  # Recent macOS keeps the wallpaper in this store, not where Finder's AppleScript
+  # can read it. A solid black background shows up as systemColor "black".
+  local wallpaper_store="$HOME/Library/Application Support/com.apple.wallpaper/Store/Index.plist"
+  local wallpaper_config
+  wallpaper_config=$(plutil -extract AllSpacesAndDisplays.Desktop.Content.Choices.0.Configuration raw -o - "$wallpaper_store" 2>/dev/null | base64 -d 2>/dev/null | plutil -p - 2>/dev/null)
+  if [[ "${wallpaper_config:l}" == *black* ]]; then
     echo_on_success "  Desktop background is set to black!"
   else
     echo "  Desktop background is not set to black!"
@@ -973,8 +963,8 @@ healthcheck() {
     (( did_anything_fail++ ))
   fi
 
-  timezone_should_be_ny=$(sudo systemsetup -gettimezone | grep -q "America/New_York")
-  if $timezone_should_be_ny; then
+  # /etc/localtime links to the active zone, so this needs no sudo
+  if [[ "$(readlink /etc/localtime)" == */"$TIMEZONE" ]]; then
     echo_on_success "  Timezone is set to New York!"
   else
     echo "  Timezone is not set to New York!"
@@ -1013,7 +1003,8 @@ healthcheck() {
   
   # Check ollama service
   if check_command_is_installed ollama; then
-    if brew services list | grep -q "ollama.*started"; then
+    # Runs through the com.user.ollama launch agent, not brew services
+    if pgrep -qf "ollama serve"; then
       echo_on_success "  Ollama service is running!"
     else
       echo "  Ollama service is not running!"
