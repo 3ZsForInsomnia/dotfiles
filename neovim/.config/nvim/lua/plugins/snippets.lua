@@ -368,8 +368,9 @@ return {
             module = "blink-cmp-env",
             max_items = 3,
             --- @type blink-cmp-env.Options
+            -- item_kind is set in config below: requiring blink.cmp.types here would
+            -- load blink.cmp while lazy.nvim reads this spec, at startup
             opts = {
-              item_kind = require("blink.cmp.types").CompletionItemKind.Variable,
               show_braces = false,
               show_documentation_window = true,
             },
@@ -430,6 +431,8 @@ return {
       if opts.sources.compat then
         opts.sources.compat = nil
       end
+
+      opts.sources.providers.env.opts.item_kind = require("blink.cmp.types").CompletionItemKind.Variable
 
       -- check if we need to override symbol kinds
       for _, provider in pairs(opts.sources.providers or {}) do

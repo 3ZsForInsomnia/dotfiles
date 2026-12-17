@@ -4,6 +4,8 @@ return {
     name = "catppuccin",
     priority = 1000,
     opts = {
+      -- Integrations are listed by hand below, so skip scanning every plugin for them
+      auto_integrations = false,
       flavour = "mocha", -- latte, frappe, macchiato, mocha
       transparent_background = false, -- disables setting the background color.
       show_end_of_buffer = true, -- shows the '~' characters after the end of buffers
