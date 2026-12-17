@@ -94,19 +94,27 @@ function setup_deferred_env() {
   export LUAROCKS_CONFIG="$XDG_CONFIG_HOME/luarocks/config.lua"
   export DASHT_DOCSETS_DIR="$HOME/.local/share/Zeal/Zeal/docsets/"
 
-  ######################
-  # OS specific items  #
-  ######################
+}
 
-  if [[ $(uname) == "Darwin" ]]; then
+######################
+# OS specific items  #
+######################
+
+# Set at load rather than deferred: the aliases sourced right after this (the
+# clipboard ones in dash-g.zsh) choose their commands by MY_SYSTEM. $OSTYPE is
+# built into zsh, so this costs nothing.
+case $OSTYPE in
+  darwin*)
     export MY_SYSTEM="mac"
     export BROWSER="google-chrome"
-  elif [[ "$(expr substr $(uname -s) 1 5)" == "Linux" ]]; then
+    ;;
+  linux*)
     export MY_SYSTEM="linux"
     export BROWSER="google-chrome"
-  else
+    ;;
+  *)
     export MY_SYSTEM="windows"
     # Required for opening browser in WSL
     export BROWSER=wslview
-  fi
-}
+    ;;
+esac
