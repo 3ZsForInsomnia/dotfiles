@@ -322,6 +322,9 @@ return {
   },
   {
     "kawre/leetcode.nvim",
+    -- Loads only for `nvim leetcode.nvim` (the plugin's documented entry point) or :Leet
+    lazy = vim.fn.argv(0, -1) ~= "leetcode.nvim",
+    cmd = "Leet",
     build = ":TSUpdate html",
     dependencies = {
       "nvim-lua/plenary.nvim",
@@ -360,6 +363,7 @@ return {
   },
   {
     "razak17/tailwind-fold.nvim",
+    ft = { "html", "javascriptreact", "typescriptreact", "vue", "svelte", "astro" },
     config = true,
     dependencies = { "nvim-treesitter/nvim-treesitter" },
   },
