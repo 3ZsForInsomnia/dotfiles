@@ -654,7 +654,9 @@ set_macos_settings() {
 
   defaults write com.apple.screencapture location -string "$HOME/Pictures/screenshots"
 
-  defaults write com.apple.spaces "spans-displays" -bool "true" && killall SystemUIServer
+  # false = "Displays have separate Spaces" on (the flag is the inverse of that
+  # setting). Takes effect after logging out.
+  defaults write com.apple.spaces "spans-displays" -bool "false" && killall SystemUIServer
 
   echo "Step 10: Finished setting MacOS settings!"
   echo "Note, you should probably restart your laptop after running this step."
@@ -990,11 +992,11 @@ healthcheck() {
     (( did_anything_fail++ ))
   fi
 
-  spans_displays=$(defaults read com.apple.spaces spans-displays)
-  if [[ "$spans_displays" == "1" ]]; then
-    echo_on_success "  Spaces spans displays!"
+  spans_displays=$(defaults read com.apple.spaces spans-displays 2>/dev/null)
+  if [[ "$spans_displays" != "1" ]]; then
+    echo_on_success "  Each display has its own Spaces!"
   else
-    echo "  Spaces does not span displays!"
+    echo "  Spaces span all displays instead of each display having its own!"
     echo ""
     (( did_anything_fail++ ))
   fi
