@@ -6,15 +6,6 @@ local a = "<leader>a"
 
 return {
   {
-    "3ZsForInsomnia/token-count.nvim",
-    event = "VeryLazy",
-    config = true,
-    opts = {
-      model = "claude-4.6-sonnet",
-      copilot_host = false,
-    },
-  },
-  {
     "olimorris/codecompanion.nvim",
     cmd = {
       "CodeCompanion",

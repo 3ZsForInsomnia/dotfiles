@@ -42,8 +42,6 @@ return {
     "nvim-lualine/lualine.nvim",
     event = "VeryLazy",
     dependencies = {
-      -- { dir = "~/src/token-count.nvim" },
-      "3ZsForInsomnia/token-count.nvim",
       "catppuccin/nvim",
     },
     config = function()
@@ -100,7 +98,6 @@ return {
               cond = require("noice").api.statusline.mode.has,
               color = { fg = "#ff9e64" },
             },
-            require("token-count.integrations.lualine").current_buffer,
           },
           lualine_y = { "progress" },
           lualine_z = {
