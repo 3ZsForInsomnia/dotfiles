@@ -29,26 +29,29 @@ return {
       "OverseerToggle",
       "OverseerOpen",
       "OverseerClose",
-      "OverseerLoadBundle",
-      "OverseerSaveBundle",
-      "OverseerDeleteBundle",
-      "OverseerRunCmd",
-      "OverseerBuild",
-      "OverseerQuickAction",
       "OverseerTaskAction",
-      "OverseerInfo",
-      "OverseerClearCache",
       "OverseerShell",
     },
     keys = {
-      -- Keep LazyVim defaults (they define these, we just document them here)
-      -- <leader>oo - Run task (all tasks) - from LazyVim
-      -- <leader>ow - Task list - from LazyVim
-      -- <leader>oi - Overseer Info - from LazyVim
-      -- <leader>ot - Task action - from LazyVim
-      -- <leader>oq - Action recent task - from LazyVim
-      -- <leader>oc - Clear cache - from LazyVim
-      -- <leader>ob - Task builder - from LazyVim
+      -- LazyVim's overseer extra defines these three:
+      -- <leader>oo - Run task
+      -- <leader>ow - Task list
+      -- <leader>ot - Task action
+
+      k({
+        key = o .. "q",
+        action = with_last_task(function(overseer, task)
+          overseer.run_action(task)
+        end),
+        desc = "Action on last task",
+      }),
+      k({
+        key = o .. "c",
+        action = function()
+          require("overseer").clear_task_cache()
+        end,
+        desc = "Clear task cache",
+      }),
 
       -- Additional task management
       k({
@@ -137,9 +140,6 @@ return {
 
       -- Auto-detect task files
       auto_detect_success_color = true,
-
-      -- DAP integration
-      dap = true,
 
       -- Component aliases for different task types
       component_aliases = {

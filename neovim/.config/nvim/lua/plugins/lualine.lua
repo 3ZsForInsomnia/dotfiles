@@ -45,7 +45,7 @@ return {
       "catppuccin/nvim",
     },
     config = function()
-      require("lualine").setup({
+      local lualine_opts = {
         options = {
           theme = "catppuccin-nvim",
           icons_enabled = true,
@@ -122,29 +122,46 @@ return {
         },
         inactive_winbar = {},
         extensions = { "neo-tree", "quickfix", "nvim-dap-ui" },
-      })
+      }
 
-      -- Add overseer integration after lualine is set up
-      vim.schedule(function()
-        local ok, overseer = pcall(require, "overseer")
-        if ok then
-          local lualine = require("lualine")
-          local config = lualine.get_config()
-          table.insert(config.sections.lualine_x, 1, {
-            "overseer",
-            label = "",
-            colored = true,
-            symbols = {
-              [overseer.STATUS.FAILURE] = "✗ ",
-              [overseer.STATUS.CANCELED] = "⊘ ",
-              [overseer.STATUS.SUCCESS] = "✓ ",
-              [overseer.STATUS.RUNNING] = "⟳ ",
-            },
-            unique = false,
-          })
-          lualine.setup(config)
-        end
-      end)
+      local function overseer_component()
+        local overseer = require("overseer")
+        return {
+          "overseer",
+          label = "",
+          colored = true,
+          symbols = {
+            [overseer.STATUS.FAILURE] = "✗ ",
+            [overseer.STATUS.CANCELED] = "⊘ ",
+            [overseer.STATUS.SUCCESS] = "✓ ",
+            [overseer.STATUS.RUNNING] = "⟳ ",
+          },
+          unique = false,
+        }
+      end
+
+      -- Overseer's task status is in the statusline only once overseer has loaded:
+      -- requiring it here would make lazy.nvim load it just for this. When it's
+      -- already loaded, the component goes in before the one setup call.
+      if package.loaded["overseer"] then
+        table.insert(lualine_opts.sections.lualine_x, 1, overseer_component())
+      else
+        v.api.nvim_create_autocmd("User", {
+          pattern = "LazyLoad",
+          callback = function(event)
+            if event.data ~= "overseer.nvim" then
+              return
+            end
+
+            local config = require("lualine").get_config()
+            table.insert(config.sections.lualine_x, 1, overseer_component())
+            require("lualine").setup(config)
+            return true -- removes this autocmd
+          end,
+        })
+      end
+
+      require("lualine").setup(lualine_opts)
     end,
   },
 }
