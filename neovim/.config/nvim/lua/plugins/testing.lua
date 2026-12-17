@@ -108,10 +108,8 @@ return {
         ["neotest-python"] = {},
         ["neotest-playwright"] = playwright_config,
       },
-      -- Overseer integration
-      consumers = {
-        overseer = require("neotest.consumers.overseer"),
-      },
+      -- Overseer integration. LazyVim's overseer extra registers the consumer in an
+      -- opts function, so it's only required when neotest actually loads.
       overseer = {
         enabled = true,
         force_default = false, -- Don't force all runs through overseer by default

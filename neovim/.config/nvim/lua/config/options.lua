@@ -39,7 +39,15 @@ o.backupdir = home .. ".local/state/nvim/backup//"
 o.shada = "!,'100,<50,s10,h"
 o.shadafile = home .. ".local/state/nvim/vim-sessions/main.shada"
 
-o.spell = true
+-- Turning spell on loads the whole dictionary, so it waits until after the first
+-- draw (LazyVim's VeryLazy event) instead of slowing startup.
+v.api.nvim_create_autocmd("User", {
+  pattern = "VeryLazy",
+  once = true,
+  callback = function()
+    o.spell = true
+  end,
+})
 o.spelllang = "en_us"
 o.spellfile = home .. ".config/nvim/spell/.utf-8.add"
 o.spelloptions = "camel,noplainbuffer"
@@ -58,7 +66,14 @@ o.wrap = true
 o.breakindent = true
 o.showbreak = "󱞩" .. string.rep(" ", 3) -- Make it so that long lines wrap smartly
 
-c([[ packadd cfilter ]])
+-- :Cfilter only applies to quickfix and location lists, so load it with the first one
+v.api.nvim_create_autocmd("FileType", {
+  pattern = "qf",
+  once = true,
+  callback = function()
+    c([[ packadd cfilter ]])
+  end,
+})
 
 g.python3_host_prog = "/usr/bin/python3"
 g.instant_username = "Zach"
