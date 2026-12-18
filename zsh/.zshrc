@@ -114,7 +114,4 @@ zstyle ':completion:*' auto-description 'specify: %d'
 # Rebuilds the completion dump, picking up new or changed completion files
 alias reload-completions='rm -f "$ZSH_COMPDUMP" "$ZSH_COMPDUMP.zwc" && autoload -U compinit && compinit -d "$ZSH_COMPDUMP"'
 
-# Load help system
-zsh-defer source "$ZSH_CONFIG_DIR/tools/help/main.zsh" 2>/dev/null
-
 # zprof

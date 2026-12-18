@@ -1,69 +1,118 @@
+# Exit the shell, vim-style.
 alias :q='exit'
+# Exit the shell.
 alias q='exit'
 
+# Go up one directory.
 alias ..='cd ../'
+# Go up two directories.
 alias ...='..; ..;'
+# Go up three directories.
 alias ....='..; ..; ..;'
+# Go up four directories.
 alias .....='..; ..; ..; ..;'
+# Go to the home directory.
 alias ~='cd ~'
 
+# Let aliases work after sudo: the trailing space makes zsh expand the
+# next word as an alias too.
 alias sudo='sudo '
+# Add SSH keys to the agent, storing their passphrases in the macOS keychain.
 alias addcreds='ssh-add -K'
 
+# Clear the screen.
 alias c='clear'
+# Delete recursively, without asking.
 alias rmrf='rm -rf'
+# Clear the screen, then list the current directory.
 alias cls='c; ls'
 
+# Go to ~/src.
 alias src='j src'
+# Go to the dotfiles repo.
 alias dots='j dots'
+# Go to the dotfiles repo and open Neovim there.
 alias dotsv='dots; v'
 # alias dotsv='dots; renameTab "dots"; v'
+
+# Go to the notes repo.
 alias notes='j notes'
+# Go to the notes repo and open Neovim there.
 alias notesv='notes; v'
 # alias notesv='notes; renameTab "notes"; v'
 # alias work='j plat; renameTab "work";'
+
+# Go to the platform repo.
 alias work='j plat'
+# Go to the platform repo and open Neovim there.
 alias workv='work; v'
 
-# Open a new Ghostty window and run notes/dots/work v in it
+# Open the notes repo in Neovim, in a new Ghostty window.
 gnotesv() { open -na Ghostty --args -e "zsh -ic notesv"; }
+# Open the platform repo in Neovim, in a new Ghostty window.
 gworkv() { open -na Ghostty --args -e "zsh -ic workv"; }
+# Open the dotfiles repo in Neovim, in a new Ghostty window.
 gdotsv() { open -na Ghostty --args -e "zsh -ic dotsv"; }
 
+# Go to ~/Documents/test data.
 alias tdata='j tdata'
+# Go to ~/.config.
 alias xconf='j xconf'
+# Go to the Neovim config, ~/.config/nvim.
 alias xconvim='j xconf-nvim'
+# Go to ~/.local/state.
 alias xstate='j xstate'
+# Go to ~/Documents.
 alias docs='j docs'
+# Go to the screenshots folder, ~/Pictures/screenshots.
 alias shots='j shots'
+# Go to ~/Downloads.
 alias dls='j dls'
+# Go to ~/Downloads/slack.
 alias dlslack='j dlslack'
 
+# Open .zshrc from the dotfiles repo in Neovim.
 alias zshrc="v $HOME/src/dotfiles/zsh/.zshrc"
+# Open the dotfiles repo's zsh folder in Neovim.
 alias allZsh="v $HOME/src/dotfiles/zsh"
 # alias alarc="v $HOME/src/dotfiles/alacritty/.config/alacritty/alacritty.toml"
+
+# Open the WezTerm config from the dotfiles repo in Neovim.
 alias wezrc="v $HOME/src/dotfiles/wezterm/.wezterm.lua"
+# Open the dotfiles repo's WezTerm folder in Neovim.
 alias allWez="v $HOME/src/dotfiles/wezterm"
 
+# Restart zsh in place, reloading the config.
 alias rezsh='exec zsh'
 
+# Show the weather forecast for $MY_LOCATION from wttr.in, in US units.
 function wttr() {
   curl "wttr.in/$MY_LOCATION?u"
 }
+# Show the current weather and today's forecast for $MY_LOCATION.
 function wttr1() {
   curl "wttr.in/$MY_LOCATION?1"
 }
+# Show the weather for $MY_LOCATION from wttr.in's `3` view, in US units.
 function wttr3() {
   curl "wttr.in/$MY_LOCATION?3&u"
 }
+# Save the weather for $MY_LOCATION as an image, ~/Downloads/wttr.png,
+# and open it.
 function wttrpng() {
   curl "wttr.in/$MY_LOCATION.png?u" >"$HOME/Downloads/wttr.png" && open "$HOME/Downloads/wttr.png"
 }
 
+# Print text in alternating mOcKiNg case, via fuckitup.
+#
+# $@: Text to convert
 function fup() {
   result=$(fuckitup -f "$@")
   echo "$result"
 }
+# Convert text to alternating mOcKiNg case and copy it to the clipboard.
+#
+# $@: Text to convert
 function fupc() {
   if [ "$MY_SYSTEM" = "linux" ]; then
     fup "$@" | copy
@@ -72,13 +121,19 @@ function fupc() {
   fi
 }
 
+# Open regex101.com in the browser.
 alias oreg='o https://regex101.com'
 
-# Neccessary as http-server (npx library) asserts its alias as http, which httpie uses
-alias http='/opt/homebrew/bin/http' # This is httpie's script
+# Run httpie. Pinned to its full path because the http-server npm package
+# also installs an `http` command.
+alias http='/opt/homebrew/bin/http'
+# Run the http-server npm package from its npx cache.
 alias http-server='$HOME/.npm/_npx/e5196fa6dc3cecbc/node_modules/.bin/http-server'
 
+# Stow dotfiles packages into $HOME without folding directories, skipping
+# compiled .zwc files. Takes package names; run it from the dotfiles repo.
 alias unstow='stow --no-folding --target=$HOME --ignore="\.zwc$"'
+# Stow every dotfiles package, plus the ones for this OS.
 function unstowAll() {
   cd "$HOME/src/dotfiles/"
 
@@ -100,20 +155,6 @@ function unstowAll() {
   elif [[ "$MY_SYSTEM" == "windows" ]]; then
     unstow windows
   fi
-}
-
-function updateInitScriptGist() {
-  gistId=""
-  if [[ "$MY_SYSTEM" == "mac" ]]; then
-    gistId="06976a1e2ae3f7f73814ec187e308d9a"
-  fi
-
-  if [[ -z "$gistId" ]]; then
-    echo "No gistId found for system $MY_SYSTEM! Exiting."
-    exit 1
-  fi
-
-  gh gist edit "$gistId" "$XDG_CODE_HOME"/dotfiles/startup/.startup-new/init-macos.zsh
 }
 
 # alias lcli="linear-client"

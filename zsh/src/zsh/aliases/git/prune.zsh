@@ -2,6 +2,9 @@
 
 ### Main Pruning Commands
 
+# Delete local branches whose PRs were merged or closed.
+# Picks them in fzf with a PR preview, then asks before deleting;
+# answering `e` goes back to edit the selection.
 function gprune() {
   if [[ "$1" == "-h" ]]; then
     echo "Usage: gprune"
@@ -29,6 +32,10 @@ function gprune() {
   _gprune_interactive_workflow "$prs_json"
 }
 
+# Delete the local branch for one PR, whatever its state.
+# Shows the PR's title, author, and state, then asks first.
+#
+# $1: PR number
 function gprunepr() {
   if [[ "$1" == "-h" ]]; then
     echo "Usage: gprunepr <pr-number>"

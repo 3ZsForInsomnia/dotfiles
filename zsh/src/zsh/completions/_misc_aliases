@@ -1,4 +1,4 @@
-#compdef dots dotsv notes notesv work workv src c q :q rezsh zshrc wezrc xconf xconvim xstate allZsh allWez rmrf mkcd cls .. ... .... ..... ~ shots tdata docs http http-server addcreds oreg wttr wttr1 wttr3 wttrpng unstow unstowAll updateInitScriptGist dlslack dls fup
+#compdef dots dotsv notes notesv work workv src c q :q rezsh zshrc wezrc xconf xconvim xstate allZsh allWez rmrf mkcd cls .. ... .... ..... ~ shots tdata docs http http-server addcreds oreg wttr wttr1 wttr3 wttrpng unstow unstowAll dlslack dls fup
 
 # Miscellaneous aliases and shortcuts completion
 
@@ -45,7 +45,6 @@ function _misc_aliases() {
     'wttrpng:Get weather PNG'
     'unstow:Unstow dotfiles'
     'unstowAll:Unstow all dotfiles'
-    'updateInitScriptGist:Update init script gist'
     'dlslack:Download from Slack'
     'dls:cd to downloads directory'
     'fup:Find and move up directories'

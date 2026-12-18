@@ -1,0 +1,4 @@
+# zhf [tag...]: browse the functions and aliases tagged with any of the tags in
+# fzf, or everything with no tags. See lib.zsh.
+(( $+functions[_zh_main] )) || source "$ZSH_CONFIG_DIR/tools/zh/lib.zsh"
+_zh_browse "$@"

@@ -7,7 +7,7 @@ alias k="kubectl"
 alias kpf="k port-forward"
 
 # Basic Service/Env/Namespace functions
-# ------------------------------------------------------------------------------
+
 function resolve_namespace() {
   local service=$1
   local env=$2
@@ -86,7 +86,7 @@ function view_kpod_log_latest() {
 }
 
 # Deployment Management
-# ------------------------------------------------------------------------------
+
 function getKDepls() {
   local service=$1
   local env=$2
@@ -186,7 +186,7 @@ function restartKPod() {
 }
 
 # Namespace/Context Management
-# ------------------------------------------------------------------------------
+
 function kns() {
   # Switch to namespace (service/env aware)
   local service=$1
@@ -208,7 +208,7 @@ function kns() {
 }
 
 # Service/Pod Shell Access
-# ------------------------------------------------------------------------------
+
 function kinto() {
   if [[ "$1" == "-h" || -z "$1" ]]; then
     echo "Usage: kinto <pod> [namespace] [container]"
@@ -264,7 +264,7 @@ function kpsh() {
 }
 
 # Deployment Management
-# ------------------------------------------------------------------------------
+
 function kdrst() {
   # Restart deployment (service/env aware)
   local service=$1
@@ -320,7 +320,7 @@ function kdscale() {
 }
 
 # Service Port Forwarding
-# ------------------------------------------------------------------------------
+
 function kspf() {
   # Port forward to service (service/env aware)
   local service=$1
@@ -362,7 +362,7 @@ function kspf() {
 }
 
 # Secret Viewing
-# ------------------------------------------------------------------------------
+
 function ksview() {
   # View Secret contents (service/env aware)
   local service=$1
@@ -405,7 +405,7 @@ function ksview() {
 }
 
 # Pod Health Checking
-# ------------------------------------------------------------------------------
+
 function kpods_check() {
   # Check for problematic pods (service/env aware)
   local service=$1
@@ -422,7 +422,7 @@ function kpods_check() {
 }
 
 # Namespace Functions with FZF
-# ------------------------------------------------------------------------------
+
 function fkns() {
   # Interactive namespace selection
   local ns=$(kubectl get namespace -o custom-columns=NAME:.metadata.name --no-headers | fzf --height=40% --border --prompt="Select Namespace: ")
@@ -433,7 +433,7 @@ function fkns() {
 }
 
 # Context Functions with FZF
-# ------------------------------------------------------------------------------
+
 function fkctx() {
   # Interactive context selection
   local ctx=$(kubectl config get-contexts -o name | fzf --height=40% --border --prompt="Select Context: ")
@@ -453,7 +453,7 @@ function kctx() {
 }
 
 # Pod Functions with FZF
-# ------------------------------------------------------------------------------
+
 function fkp() {
  if [[ "$1" == "-h" ]]; then
    echo "Usage: fkp [service] [env] | fkp [namespace]"
@@ -635,7 +635,7 @@ function fks() {
 }
 
 # Deployment Functions with FZF
-# ------------------------------------------------------------------------------
+
 function fkd() {
   local namespace=$(resolve_namespace "$1" "$2")
   [[ -z "$namespace" ]] && return 1
@@ -654,7 +654,7 @@ function fkd() {
 }
 
 # Service Functions with FZF
-# ------------------------------------------------------------------------------
+
 function fksvc() {
   local namespace=$(resolve_namespace "$1" "$2")
   [[ -z "$namespace" ]] && return 1
@@ -673,7 +673,7 @@ function fksvc() {
 }
 
 # ConfigMap Functions with FZF
-# ------------------------------------------------------------------------------
+
 function fkcm() {
   local namespace=$(resolve_namespace "$1" "$2")
   [[ -z "$namespace" ]] && return 1
@@ -692,7 +692,7 @@ function fkcm() {
 }
 
 # Secret Functions with FZF
-# ------------------------------------------------------------------------------
+
 function fksecret() {
   local namespace=$(resolve_namespace "$1" "$2")
   [[ -z "$namespace" ]] && return 1
@@ -711,7 +711,7 @@ function fksecret() {
 }
 
 # Job Functions with FZF
-# ------------------------------------------------------------------------------
+
 function fkjob() {
   local namespace=$(resolve_namespace "$1" "$2")
   [[ -z "$namespace" ]] && return 1
@@ -751,7 +751,7 @@ function kjlogs() {
 }
 
 # Debugging Functions
-# ------------------------------------------------------------------------------
+
 function kdesc() {
   # Interactive resource description (service/env aware)
   local service=$1
@@ -794,7 +794,7 @@ function kevents() {
 }
 
 # Utilities
-# ------------------------------------------------------------------------------
+
 function kgetall() {
   # Get all resources in a namespace (service/env aware)
   local service=$1
@@ -842,7 +842,7 @@ function kfwd() {
 }
 
 # Help function
-# ------------------------------------------------------------------------------
+
 function khelp() {
   echo "================= Kubernetes Helper Functions ================="
   echo ""

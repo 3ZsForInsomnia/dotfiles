@@ -1,0 +1,25 @@
+#compdef zh zhf
+
+# Completes zh's and zhf's tags (the folder and file names in each listed
+# file's path), plus zh's options.
+
+function _zh_completion_tags() {
+  local tab=$'\t'
+
+  (( $+functions[_zh_main] )) || source "$ZSH_CONFIG_DIR/tools/zh/lib.zsh"
+  _zh_refresh_cache
+  _zh_entries_tagged
+  reply=(${(u)=${(j: :)${${reply#*$tab*$tab}%%$tab*}}})
+}
+
+function _zh() {
+  if [[ $service == zh && $PREFIX == -* ]]; then
+    compadd -- --rebuild --help
+    return
+  fi
+
+  _zh_completion_tags
+  compadd -a reply
+}
+
+_zh "$@"
