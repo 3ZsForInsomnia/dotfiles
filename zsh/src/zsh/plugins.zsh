@@ -9,7 +9,6 @@ ZSH_PLUGINS=(
   # its own once (ZSH_AUTOSUGGEST_MANUAL_REBIND in .zshrc) instead of every prompt.
   "fast-syntax-highlighting zdharma-continuum/fast-syntax-highlighting master fast-syntax-highlighting.plugin.zsh"
   "zsh-autosuggestions zsh-users/zsh-autosuggestions master zsh-autosuggestions.zsh"
-  "zsh-you-should-use MichaelAquilina/zsh-you-should-use master you-should-use.plugin.zsh"
   "zshmarks jocelynmallon/zshmarks master zshmarks.plugin.zsh"
   "nx-completion jscutlery/nx-completion main nx-completion.plugin.zsh"
 )
