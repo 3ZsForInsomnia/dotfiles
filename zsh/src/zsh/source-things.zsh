@@ -31,5 +31,4 @@ zsh-defer zsh_compile_daily
 fpath=("$ZSH_CONFIG_DIR/tools/zh/functions" $fpath)
 autoload -Uz zh zhf
 
-source "$ZSH_CONFIG_DIR/utils/index.zsh"
 source "$ZSH_CONFIG_DIR/aliases/index.zsh"
