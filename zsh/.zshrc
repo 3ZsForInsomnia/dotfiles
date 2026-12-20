@@ -6,7 +6,7 @@ fi
 
 export ZSH_CACHE_DIR="$XDG_CACHE_HOME/zsh/zcompcache"
 
-fpath=("$ZSH_CONFIG_DIR/completions" $ZSH_CONFIG_DIR/completions/*(N/) $fpath)
+fpath=("$ZSH_CONFIG_DIR/completions" $ZSH_CONFIG_DIR/completions/**/*(N/) $fpath)
 zmodload zsh/complist
 skip_global_compinit=1
 autoload -Uz is-at-least

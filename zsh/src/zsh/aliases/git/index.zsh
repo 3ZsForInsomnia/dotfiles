@@ -6,19 +6,11 @@ git_dir="${ZSH_CONFIG_DIR}/aliases/git"
 # Source FZF helpers first (provides universal FZF configuration)
 source "$git_dir/../../tools/fzf-helpers.zsh"
 
-# Source all git modules
-source "$git_dir/bisect.zsh"
-source "$git_dir/branch.zsh"
-source "$git_dir/cherry-pick.zsh"
-source "$git_dir/commitizen.zsh"
-source "$git_dir/core.zsh"
-source "$git_dir/fzf.zsh"
-source "$git_dir/merge.zsh"
-source "$git_dir/prune.zsh"
-source "$git_dir/rebase.zsh"
-source "$git_dir/stash.zsh"
-source "$git_dir/tags.zsh"
-source "$git_dir/wtrees.zsh"
+# Source every git file in this folder
+for git_file in "$git_dir"/*.zsh(N); do
+  [[ $git_file == */index.zsh ]] || source "$git_file"
+done
+unset git_file
 
 # Initialize git completion cache integration
 # This integrates cache updates with git fetch functions

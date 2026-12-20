@@ -15,7 +15,7 @@ typeset -g ZH_CACHE_DIR=${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zh
 # `zsh -c`, whose .zshenv puts /usr/bin (macOS's Python 3.9) first on PATH.
 typeset -g ZH_PYTHON=${commands[python3]:-python3}
 # Folders under $ZSH_CONFIG_DIR that zh lists.
-typeset -ga ZH_SOURCE_DIRS=(aliases utils)
+typeset -ga ZH_SOURCE_DIRS=(aliases)
 # Pushes each row's searchable text past the right edge of fzf's list.
 typeset -g ZH_ROW_PADDING=${(l:1000:: :)}
 typeset -g ZH_BOLD=$'\e[1m' ZH_DIM=$'\e[2m' ZH_RESET=$'\e[0m'
@@ -27,11 +27,12 @@ function _zh_cache_file_for() {
   REPLY=$ZH_CACHE_DIR/${1#$ZSH_CONFIG_DIR/}.tsv
 }
 
-# Sets reply to the files zh lists. index.zsh files only load the others.
+# Sets reply to the files zh lists. index.zsh files only load the others,
+# and nothing in a utils folder is meant to be typed.
 function _zh_source_files() {
   setopt local_options extended_glob
 
-  reply=($ZSH_CONFIG_DIR/${^ZH_SOURCE_DIRS}/**/*.zsh~*/index.zsh(N-.))
+  reply=($ZSH_CONFIG_DIR/${^ZH_SOURCE_DIRS}/**/*.zsh~*/index.zsh~*/utils/*(N-.))
 }
 
 # Sets reply to the given source files that are newer than their cache file.
