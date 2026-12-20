@@ -295,7 +295,7 @@ function _kube_functions_complete_args() {
 }
 
 # Main completion function
-function _kube_functions() {
+function _kubernetes-core() {
   local -a kube_commands
   kube_commands=(
     'getKDepls:Get kubernetes deployments'

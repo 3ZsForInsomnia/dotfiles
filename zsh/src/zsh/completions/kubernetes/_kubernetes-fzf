@@ -1,0 +1,6 @@
+#compdef fkns fkctx fkp fks fkd fksvc fkcm fksecret fkjob
+
+# The fzf kubernetes browsers in aliases/kubernetes/fzf.zsh are interactive
+# and take no arguments, so there's nothing to complete.
+
+return 0

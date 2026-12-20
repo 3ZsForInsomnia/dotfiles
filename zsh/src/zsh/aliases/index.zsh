@@ -26,7 +26,7 @@ lazyLoad directory "$HOME/src" "$alias_path/devenv/index.zsh" "Lazy load devenv 
 lazyLoad directory "$HOME/src/diy-mcus" "$alias_path/arduino.zsh" "Development on diy-mcus" true
 lazyLoad directory "$HOME/Documents/sync" "$alias_path/devenv/index.zsh" "Lazy load devenv utils" true
 
-lazyLoad directory "$W_PATH" "$alias_path/kubernetes.zsh" "" true
+lazyLoad directory "$W_PATH" "$alias_path/kubernetes/index.zsh" "" true
 lazyLoad directory "$W_PATH" "$alias_path/azure.zsh" "" true
 lazyLoad directory "$W_PATH" "$alias_path/jira.zsh" "" true
 lazyLoad directory "$W_PATH" "$alias_path/database.zsh" "" true
