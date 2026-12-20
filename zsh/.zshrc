@@ -94,8 +94,8 @@ source "$ZSH_CONFIG_DIR/source-things.zsh"
 zstyle ':completion:*' menu select
 
 # Restrict _files matches to non-directories when invoked via the
-# _comp_files_no_dirs helper. This counteracts zsh-autocomplete's global
-# file-patterns zstyle so that `_alternative 'files:files:_comp_files_no_dirs'
+# _comp-files-no-dirs helper. This counteracts zsh-autocomplete's global
+# file-patterns zstyle so that `_alternative 'files:files:_comp-files-no-dirs'
 # 'directories:directories:_directories'` produces cleanly separated groups.
 zstyle ':completion:*:files-no-dirs:*' file-patterns '%p(#q-^/):globbed-files'
 
