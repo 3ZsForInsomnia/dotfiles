@@ -1,9 +1,9 @@
 #compdef getKDepls delKDepl findAndDelKDepl kdscale kdrst kplogs kpsh restartKPod getKPodStatus kspf ksview kjlogs kinto
 
-# Completions for aliases/kubernetes/core.zsh.
+# Completions for commands/kubernetes/core.zsh.
 #
 # Most commands take <service> <env> [resource]. Services and their envs come
-# from E_NAMESPACES (aliases/work/variables.zsh, loaded in $W_PATH), which also
+# from E_NAMESPACES (commands/work/variables.zsh, loaded in $W_PATH), which also
 # maps service:env to the real namespace. Without it, service is free text, env
 # is one of the usual five, and the namespace is guessed as <env>-<service>.
 # Pods, deployments, and services come from the kubernetes completion cache.

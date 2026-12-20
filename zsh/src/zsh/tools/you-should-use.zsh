@@ -13,7 +13,7 @@ typeset -g _ysu_message=""
 # Directory variables, name -> value. Scanning every parameter takes over a
 # millisecond, so this is built only when a command has a path in it, and kept
 # until the directory changes: `lazyLoad directory` sources files that define
-# variables (the W_* ones in aliases/devenv/locations.zsh) on cd.
+# variables (the W_* ones in commands/devenv/locations.zsh) on cd.
 typeset -gA _ysu_directory_variables
 typeset -g _ysu_has_variable_snapshot=false
 

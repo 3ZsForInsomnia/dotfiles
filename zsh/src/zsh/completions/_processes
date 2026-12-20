@@ -1,6 +1,6 @@
 #compdef killPort getProcessUsingPort killProcess
 
-# Completions for aliases/processes.zsh.
+# Completions for commands/processes.zsh.
 
 function _processes() {
   case $service in

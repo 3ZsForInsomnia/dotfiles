@@ -1,6 +1,6 @@
 #compdef backup extract mkcd o lineCountForFolder
 
-# Completions for aliases/filesystem.zsh.
+# Completions for commands/filesystem.zsh.
 
 function _filesystem() {
   case $service in

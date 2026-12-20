@@ -27,7 +27,7 @@ function zcomp-check() {
 # - `zcomp-invalidate 'pattern'` - Force recompilation of specific files
 #
 # EXAMPLES:
-# - `zcomp-invalidate 'aliases/*'` - Recompile all alias files
+# - `zcomp-invalidate 'commands/*'` - Recompile all commands files
 # - `zcomp-invalidate 'tools/lazy-loading.zsh'` - Recompile specific file
 # - `zcomp-clean --dry-run` - See what would be cleaned without doing it
 #
@@ -63,7 +63,7 @@ function zcomp-info() {
   echo "   zcomp-invalidate - Invalidate specific files"
   echo ""
   echo "💡 Common Usage Patterns:"
-  echo "   zcomp-invalidate 'aliases/*'  - Recompile all aliases"
+  echo "   zcomp-invalidate 'commands/*'  - Recompile all commands files"
   echo "   zcomp-invalidate 'tools/*'    - Recompile all tools"
   echo "   zcomp-clean --dry-run         - Preview cleanup"
   echo ""

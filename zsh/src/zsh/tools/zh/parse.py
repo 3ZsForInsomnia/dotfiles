@@ -14,7 +14,7 @@ line ends the block. Each comment line's role depends on how it starts:
     # --dry-run: Show what would be deleted         <- flag
     #   and delete nothing                          <- continues the line above
 
-Tags come from the file's path below the top folder: aliases/git/prune.zsh is
+Tags come from the file's path below the top folder: commands/git/prune.zsh is
 tagged `git` and `prune`.
 """
 

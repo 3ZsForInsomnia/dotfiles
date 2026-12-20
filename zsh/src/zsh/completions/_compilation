@@ -39,7 +39,7 @@ _zsh_compilation() {
         patterns)
           local -a suggestions
           suggestions=(
-            'aliases/*:Recompile all alias files'
+            'commands/*:Recompile all commands files'
             'tools/*:Recompile all tool files'
             'completions/*:Recompile all completion files'
             'plugins/*:Recompile all plugin files'

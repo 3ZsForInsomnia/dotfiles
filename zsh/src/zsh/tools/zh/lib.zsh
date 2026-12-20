@@ -1,5 +1,5 @@
 # zh: find the functions and aliases in this zsh config by tag. Tags come from
-# each file's path (aliases/git/prune.zsh is tagged git and prune), descriptions
+# each file's path (commands/git/prune.zsh is tagged git and prune), descriptions
 # from the comment block right above each definition; parse.py documents the
 # format. Parsed entries are cached as one TSV file per source file, and a file
 # is re-parsed only when it's newer than its cache file.
@@ -15,7 +15,7 @@ typeset -g ZH_CACHE_DIR=${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zh
 # `zsh -c`, whose .zshenv puts /usr/bin (macOS's Python 3.9) first on PATH.
 typeset -g ZH_PYTHON=${commands[python3]:-python3}
 # Folders under $ZSH_CONFIG_DIR that zh lists.
-typeset -ga ZH_SOURCE_DIRS=(aliases)
+typeset -ga ZH_SOURCE_DIRS=(commands)
 # Pushes each row's searchable text past the right edge of fzf's list.
 typeset -g ZH_ROW_PADDING=${(l:1000:: :)}
 typeset -g ZH_BOLD=$'\e[1m' ZH_DIM=$'\e[2m' ZH_RESET=$'\e[0m'
@@ -195,7 +195,7 @@ function _zh_usage() {
        zhf [tag...] browse the tagged ones in fzf
        zh --rebuild re-parse every file
 
-Tags come from file paths: aliases/git/prune.zsh is tagged git and prune.
+Tags come from file paths: commands/git/prune.zsh is tagged git and prune.
 A tag matches by prefix, so kube finds kubernetes."
 }
 

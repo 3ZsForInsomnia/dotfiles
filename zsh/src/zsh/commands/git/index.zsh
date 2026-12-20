@@ -1,7 +1,7 @@
 # Git Aliases and Functions - Main Index
 # Sources all git-related functionality
 
-git_dir="${ZSH_CONFIG_DIR}/aliases/git"
+git_dir="${ZSH_CONFIG_DIR}/commands/git"
 
 # Source FZF helpers first (provides universal FZF configuration)
 source "$git_dir/../../tools/fzf-helpers.zsh"

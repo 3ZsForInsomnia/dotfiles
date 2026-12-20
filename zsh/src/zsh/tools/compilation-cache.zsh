@@ -287,7 +287,7 @@ function zsh_compile_invalidate() {
   
   if [[ -z "$pattern" ]]; then
     echo "Usage: zsh_compile_invalidate <file_pattern>"
-    echo "Example: zsh_compile_invalidate 'aliases/*.zsh'"
+    echo "Example: zsh_compile_invalidate 'commands/*.zsh'"
     return 1
   fi
   

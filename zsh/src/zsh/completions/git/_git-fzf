@@ -1,6 +1,6 @@
 #compdef fbr fcoc ftco fbremote
 
-# The fzf git browsers in aliases/git/fzf.zsh are interactive and take no
+# The fzf git browsers in commands/git/fzf.zsh are interactive and take no
 # arguments, so there's nothing to complete.
 
 return 0
