@@ -190,3 +190,43 @@ function unstowAll() {
 # alias bright='brightnessctl s '
 
 # alias alacreate='alacritty msg create-window '
+
+# Set a property in a JSON file, in place, with jq.
+#
+# $1: File
+# $2: jq path, e.g. .server.port
+# $3: Value (written as a string)
+function update_json_property() {
+  local file="$1"
+  local json_path="$2"
+  local value="$3"
+
+  if [[ ! -f "$file" ]]; then
+    echo "Error: File not found: $file"
+    return 1
+  fi
+
+  local tmp_file="$file.tmp"
+  jq "$json_path = \"$value\"" "$file" >"$tmp_file"
+  mv "$tmp_file" "$file"
+}
+
+# Set a property in a YAML file, in place, with yq.
+#
+# $1: File
+# $2: yq path, e.g. .server.port
+# $3: Value (written as a string)
+function update_yaml_property() {
+  local file="$1"
+  local yaml_path="$2"
+  local value="$3"
+
+  if [[ ! -f "$file" ]]; then
+    echo "Error: File not found: $file"
+    return 1
+  fi
+
+  local tmp_file="$file.tmp"
+  yq eval "$yaml_path = \"$value\"" "$file" >"$tmp_file"
+  mv "$tmp_file" "$file"
+}
