@@ -4,7 +4,7 @@
 # Shows diff for a single file between two refs
 # Usage: git-diff-file.zsh <ref1> <ref2> <filepath>
 
-source "${0:h}/_helpers.zsh"
+source "${0:h}/utils/common.zsh"
 
 local ref1="$1"
 local ref2="$2"

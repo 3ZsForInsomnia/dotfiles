@@ -12,7 +12,7 @@ FZF preview commands run in separate subshells that don't inherit shell function
 
 Each preview script is:
 - **Standalone** - executable with shebang, can run independently
-- **Self-contained** - sources only `_helpers.zsh` for shared utilities
+- **Self-contained** - sources only `utils/common.zsh` for shared utilities
 - **Error-handling** - validates inputs and provides helpful error messages
 - **Consistent** - uses common formatting helpers for uniform output
 
@@ -22,15 +22,17 @@ Each preview script is:
 |--------|---------|-------|
 | `git-commit.zsh` | Git commit details with delta | `$ZSH_PREVIEWS_DIR/git-commit.zsh <hash>` |
 | `git-branch.zsh` | Branch info with divergence | `$ZSH_PREVIEWS_DIR/git-branch.zsh <branch>` |
-| `git-worktree.zsh` | Worktree status and commits | `$ZSH_PREVIEWS_DIR/git-worktree.zsh <path>` |
+| `git-wtrees.zsh` | Worktree status and commits | `$ZSH_PREVIEWS_DIR/git-wtrees.zsh <path>` |
+| `git-diff-file.zsh` | One file's diff between two refs | `$ZSH_PREVIEWS_DIR/git-diff-file.zsh <ref1> <ref2> <path>` |
+| `git-prune.zsh` | A PR's details for `gprune` | `$ZSH_PREVIEWS_DIR/git-prune.zsh <pr> <branch> <json-file>` |
 | `file.zsh` | File/directory with git status | `$ZSH_PREVIEWS_DIR/file.zsh <path>` |
 | `process.zsh` | Process details and resources | `$ZSH_PREVIEWS_DIR/process.zsh <process-line>` |
-| `k8s-pod.zsh` | Pod status, events, resources | `$ZSH_PREVIEWS_DIR/k8s-pod.zsh <pod> [ns]` |
-| `k8s-service.zsh` | Service endpoints and pods | `$ZSH_PREVIEWS_DIR/k8s-service.zsh <svc> [ns]` |
+| `kubernetes-pod.zsh` | Pod status, events, resources | `$ZSH_PREVIEWS_DIR/kubernetes-pod.zsh <pod> [ns]` |
+| `kubernetes-service.zsh` | Service endpoints and pods | `$ZSH_PREVIEWS_DIR/kubernetes-service.zsh <svc> [ns]` |
 
 ### Helper Functions
 
-`_helpers.zsh` provides shared utilities:
+`utils/common.zsh` provides shared utilities:
 - `_preview_get_main_branch()` - Detect main/master branch
 - `_preview_header()` - Format section headers with emojis
 - `_preview_kv()` - Format key-value pairs
@@ -51,7 +53,7 @@ fzf --preview="$ZSH_PREVIEWS_DIR/file.zsh {}"
 
 ### Kubernetes Example
 ```zsh
-fzf --preview="$ZSH_PREVIEWS_DIR/k8s-pod.zsh {} $namespace"
+fzf --preview="$ZSH_PREVIEWS_DIR/kubernetes-pod.zsh {} $namespace"
 ```
 
 ## Adding New Previews
@@ -59,7 +61,7 @@ fzf --preview="$ZSH_PREVIEWS_DIR/k8s-pod.zsh {} $namespace"
 1. Create new script in this directory:
    ```zsh
    #!/usr/bin/env zsh
-   source "${0:h}/_helpers.zsh"
+   source "${0:h}/utils/common.zsh"
    
    local item="$1"
    # ... validation and preview logic ...

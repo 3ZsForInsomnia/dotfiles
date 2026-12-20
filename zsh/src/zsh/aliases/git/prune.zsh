@@ -156,7 +156,7 @@ function _gprune_delete_branches() {
 
 function _gprune_interactive_workflow() {
   local prs_json="$1"
-  local preview_script_path="$ZSH_CONFIG_DIR/previews/git-prune-preview.zsh"
+  local preview_script_path="$ZSH_CONFIG_DIR/previews/git-prune.zsh"
 
   if [[ ! -x "$preview_script_path" ]]; then
     chmod +x "$preview_script_path"

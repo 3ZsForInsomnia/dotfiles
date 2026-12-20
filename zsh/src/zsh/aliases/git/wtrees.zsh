@@ -194,7 +194,7 @@ function fwt() {
     selected=$(printf '%s\n' "$fzf_input" | \
       fzf $(fzf_git_opts) \
           --delimiter=$'\t' --with-nth=1 \
-          --preview="$ZSH_PREVIEWS_DIR/git-worktree.zsh {2}" \
+          --preview="$ZSH_PREVIEWS_DIR/git-wtrees.zsh {2}" \
           --bind="enter:accept" \
           --bind="ctrl-r:accept" \
           --bind="ctrl-w:accept" \

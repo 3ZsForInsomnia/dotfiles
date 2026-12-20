@@ -3,7 +3,7 @@
 # Git branch preview for FZF
 # Usage: git-branch.zsh <branch-name>
 
-source "${0:h}/_helpers.zsh"
+source "${0:h}/utils/common.zsh"
 
 local branch="$1"
 

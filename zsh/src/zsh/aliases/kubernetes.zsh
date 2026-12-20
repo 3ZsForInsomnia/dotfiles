@@ -483,7 +483,7 @@ function fkp() {
     -o "custom-columns=NAME:.metadata.name,STATUS:.status.phase,RESTARTS:.status.containerStatuses[0].restartCount,AGE:.metadata.creationTimestamp" \
     --no-headers --sort-by=.metadata.creationTimestamp | \
     fzf $(fzf_git_opts) \
-        --preview="$ZSH_PREVIEWS_DIR/k8s-pod.zsh {} $namespace" \
+        --preview="$ZSH_PREVIEWS_DIR/kubernetes-pod.zsh {} $namespace" \
         --bind="ctrl-l:execute(kubectl logs -n $namespace {1} -f)" \
         --bind="ctrl-e:execute(kubectl exec -it -n $namespace {1} -- /bin/bash || kubectl exec -it -n $namespace {1} -- /bin/sh)" \
         --bind="ctrl-r:execute(kubectl delete pod -n $namespace {1})" \
@@ -616,7 +616,7 @@ function fks() {
     -o "custom-columns=NAME:.metadata.name,TYPE:.spec.type,CLUSTER-IP:.spec.clusterIP,EXTERNAL-IP:.status.loadBalancer.ingress[0].ip,PORTS:.spec.ports[*].port" \
     --no-headers | \
     fzf $(fzf_git_opts) \
-        --preview="$ZSH_PREVIEWS_DIR/k8s-service.zsh {} $namespace" \
+        --preview="$ZSH_PREVIEWS_DIR/kubernetes-service.zsh {} $namespace" \
         --bind="ctrl-p:execute(echo 'Port-forward: kubectl port-forward -n $namespace service/{1} LOCAL_PORT:SERVICE_PORT')" \
         --bind="ctrl-e:execute(kubectl get endpoints -n $namespace {1})" \
         --bind="ctrl-s:execute(kubectl describe service -n $namespace {1} | less -R)" \
@@ -843,6 +843,6 @@ function kfwd() {
 
 # Initialize kubernetes completion cache integration
 # This integrates cache updates with context switching functions
-if [[ -f "$ZSH_CONFIG_DIR/completions/_kube_integration" ]]; then
-  source "$ZSH_CONFIG_DIR/completions/_kube_integration"
+if [[ -f "$ZSH_CONFIG_DIR/completions/utils/_kubernetes-integration" ]]; then
+  source "$ZSH_CONFIG_DIR/completions/utils/_kubernetes-integration"
 fi

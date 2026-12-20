@@ -22,11 +22,11 @@ source "$git_dir/wtrees.zsh"
 
 # Initialize git completion cache integration
 # This integrates cache updates with git fetch functions
-if [[ -f "$ZSH_CONFIG_DIR/completions/_git_completion_integration" ]]; then
-  source "$ZSH_CONFIG_DIR/completions/_git_completion_integration"
+if [[ -f "$ZSH_CONFIG_DIR/completions/utils/_git-completion-integration" ]]; then
+  source "$ZSH_CONFIG_DIR/completions/utils/_git-completion-integration"
 fi
 
 # Initialize git tag completion
-if [[ -f "$ZSH_CONFIG_DIR/completions/_git_tag_completion" ]]; then
-  source "$ZSH_CONFIG_DIR/completions/_git_tag_completion"
+if [[ -f "$ZSH_CONFIG_DIR/completions/utils/_git-tag-completion" ]]; then
+  source "$ZSH_CONFIG_DIR/completions/utils/_git-tag-completion"
 fi

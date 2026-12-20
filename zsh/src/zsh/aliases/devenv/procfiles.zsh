@@ -31,5 +31,5 @@ function ctbpfebe() {
   forego start -f ./procfiles/local_fe_be_ct -e ./procfiles/.env
 }
 
-autoload -Uz _dev_env_completion
-compdef _dev_env_completion bpfebe ctbpfebe
+autoload -Uz _devenv-environments
+compdef _devenv-environments bpfebe ctbpfebe

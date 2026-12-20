@@ -1,0 +1,224 @@
+#compdef nr npm yarn nx nrd nrb nrt nrl nrsto ni niglobal nin nins watch cleanDeps installDeps detectNpmOrYarn getLockfile
+
+# JavaScript/TypeScript tools completion system
+
+# Function to get npm/yarn scripts from package.json
+function _get_package_scripts() {
+  # Use shared completion helper
+  autoload -Uz _comp_package_scripts
+  _comp_package_scripts
+}
+
+# Function to get nx projects
+function _get_nx_projects() {
+  autoload -Uz _comp-nx-projects
+  _comp-nx-projects
+}
+
+# Function to get nx targets/commands
+function _get_nx_targets() {
+  local -a targets
+  targets=(
+    'build:Build the project'
+    'serve:Serve the project'
+    'test:Run tests'
+    'lint:Run linting'
+    'e2e:Run e2e tests'
+    'storybook:Run storybook'
+    'build-storybook:Build storybook'
+    'extract-i18n:Extract i18n messages'
+    'generate:Generate code'
+    'dep-graph:Show dependency graph'
+    'affected:Run command on affected projects'
+  )
+  
+  _describe 'nx targets' targets
+}
+
+# Smart argument completion for JS tools
+function _js_tools_complete_args() {
+  local cmd="$1"
+  
+  case "$cmd" in
+    nr)
+      # npm/yarn run - complete with package.json scripts
+      if (( CURRENT == 2 )); then
+        _get_package_scripts
+        return 0
+      fi
+      ;;
+    
+    n|npm)
+      # npm commands
+      if (( CURRENT == 2 )); then
+        local -a npm_commands
+        npm_commands=(
+          'run:Run a script from package.json'
+          'install:Install dependencies'
+          'start:Start the application'
+          'test:Run tests'
+          'build:Build the project'
+          'init:Initialize a new project'
+          'publish:Publish package to registry'
+          'version:Bump package version'
+          'audit:Run security audit'
+          'outdated:Check for outdated packages'
+          'update:Update packages'
+          'cache:Manage npm cache'
+        )
+        _describe 'npm commands' npm_commands
+        return 0
+      elif (( CURRENT == 3 && "$words[2]" == "run" )); then
+        _get_package_scripts
+        return 0
+      fi
+      ;;
+    
+    y|yarn)
+      # yarn commands
+      if (( CURRENT == 2 )); then
+        local -a yarn_commands
+        yarn_commands=(
+          'install:Install dependencies'
+          'add:Add dependencies'
+          'remove:Remove dependencies'
+          'run:Run a script from package.json'
+          'start:Start the application'
+          'test:Run tests'
+          'build:Build the project'
+          'init:Initialize a new project'
+          'publish:Publish package to registry'
+          'version:Bump package version'
+          'audit:Run security audit'
+          'outdated:Check for outdated packages'
+          'upgrade:Upgrade packages'
+          'cache:Manage yarn cache'
+        )
+        _describe 'yarn commands' yarn_commands
+        return 0
+      elif (( CURRENT == 3 && "$words[2]" == "run" )); then
+        _get_package_scripts
+        return 0
+      fi
+      ;;
+    
+    nx)
+      # nx commands
+      if (( CURRENT == 2 )); then
+        _get_nx_targets
+        return 0
+      elif (( CURRENT == 3 )); then
+        # After target, complete with project names
+        _get_nx_projects
+        return 0
+      fi
+      ;;
+    
+    nxs)
+      # nx serve - complete with projects that have serve target
+      if (( CURRENT == 2 )); then
+        autoload -Uz _comp-nx-serveable-projects
+        _comp-nx-serveable-projects
+        return 0
+      fi
+      ;;
+    
+    nxt)
+      # nx test - complete with projects that have test target
+      if (( CURRENT == 2 )); then
+        autoload -Uz _comp-nx-testable-projects
+        _comp-nx-testable-projects
+        return 0
+      fi
+      ;;
+    
+    nxb)
+      # nx build - complete with projects that have build target
+      if (( CURRENT == 2 )); then
+        autoload -Uz _comp-nx-buildable-projects
+        _comp-nx-buildable-projects
+        return 0
+      fi
+      ;;
+    
+    nxtc)
+      # nx typecheck - complete with projects that have typecheck target
+      if (( CURRENT == 2 )); then
+        autoload -Uz _comp-nx-typecheckable-projects
+        _comp-nx-typecheckable-projects
+        return 0
+      fi
+      ;;
+    nxl)
+      # nx lint - complete with projects that have lint target
+      if (( CURRENT == 2 )); then
+        autoload -Uz _comp-nx-lintable-projects
+        _comp-nx-lintable-projects
+        return 0
+      fi
+      ;;
+    nxe)
+      # nx lint - complete with projects that have lint target
+      if (( CURRENT == 2 )); then
+        autoload -Uz _comp-nx-lintable-projects
+        _comp-nx-lintable-projects
+        return 0
+      fi
+      ;;
+  esac
+  
+  return 1
+}
+
+# Main completion function
+function _js-ts() {
+  local -a js_commands
+  js_commands=(
+    'nr:Run npm/yarn script from package.json'
+    'nrd:Run dev script'
+    'nrb:Run build script'
+    'nrt:Run test script'
+    'nrl:Run lint script'
+    'nrsto:Run storybook script'
+    'n:npm alias'
+    'y:yarn alias'
+    'npm:Node package manager'
+    'yarn:Yarn package manager'
+    'nx:Nx workspace commands'
+    'nxs:Nx serve (target-aware)'
+    'nxt:Nx test (target-aware)'
+    'nxtc:Nx typecheck (target-aware)'
+    'nxb:Nx build (target-aware)'
+    'nxl:Nx lint (target-aware)'
+    'nxg:Nx generate'
+    'ni:Install package (npm/yarn auto-detect)'
+    'niglobal:Install package globally'
+    'ng:Install package globally (alias)'
+    'nin:Install package as dependency'
+    'nins:Install package as dev dependency'
+    'http:Start HTTP server'
+    'shadadd:Add shadcn component'
+    'jup:Jest update snapshots'
+    'watch:Watch folder and run command on changes'
+    'cleanAndInstall:Clean deps and reinstall'
+    'cleanDeps:Remove node_modules and lockfile'
+    'installDeps:Install dependencies (auto-detect npm/yarn)'
+    'detectNpmOrYarn:Detect package manager'
+    'getLockfile:Get lockfile name'
+    'version:Show package version'
+  )
+
+  # If no arguments yet, show command descriptions
+  if (( CURRENT == 1 )); then
+    _describe 'js tools' js_commands
+  else
+    # Try to provide smart argument completion
+    local cmd="$words[1]"
+    if ! _js_tools_complete_args "$cmd"; then
+      # Fallback to showing commands if no specific completion available
+      _describe 'js tools' js_commands
+    fi
+  fi
+}
+
+# The #compdef directive automatically registers this function

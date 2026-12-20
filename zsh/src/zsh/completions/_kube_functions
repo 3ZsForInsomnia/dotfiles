@@ -1,7 +1,7 @@
 #compdef getKDepls delKDepl findAndDelKDepl kdscale kplogs kinto
 
 # Load kubernetes completion cache system
-autoload -Uz "${0:h}/_kube_cache_system" 2>/dev/null || true
+autoload -Uz "$ZSH_CONFIG_DIR/completions/utils/_kubernetes-cache" 2>/dev/null || true
 
 # Function to provide smart argument completion for kubernetes functions
 function _kube_functions_complete_args() {

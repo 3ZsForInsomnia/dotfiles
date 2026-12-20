@@ -3,7 +3,7 @@
 # File/directory preview for FZF
 # Usage: file.zsh <path>
 
-source "${0:h}/_helpers.zsh"
+source "${0:h}/utils/common.zsh"
 
 local file="$1"
 

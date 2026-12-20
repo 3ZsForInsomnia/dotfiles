@@ -3,7 +3,7 @@
 # Process preview for FZF
 # Usage: process.zsh <process-line>
 
-source "${0:h}/_helpers.zsh"
+source "${0:h}/utils/common.zsh"
 
 local line="$1"
 

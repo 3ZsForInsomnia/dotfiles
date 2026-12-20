@@ -3,7 +3,7 @@
 # Git commit preview for FZF
 # Usage: git-commit.zsh <commit-hash>
 
-source "${0:h}/_helpers.zsh"
+source "${0:h}/utils/common.zsh"
 
 local commit="$1"
 
