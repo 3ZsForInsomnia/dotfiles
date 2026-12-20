@@ -1,0 +1,20 @@
+#compdef backup extract mkcd o lineCountForFolder
+
+# Completions for aliases/filesystem.zsh.
+
+function _filesystem() {
+  case $service in
+    backup) _files ;;
+    o)
+      _alternative \
+        'files:files:_comp-files-no-dirs' \
+        'directories:directories:_directories' \
+        'urls:URLs:(http:// https:// ftp:// file:// www.)'
+      ;;
+    extract) _files -g '*.(zip|tar|tar.gz|tgz|tar.bz2|tbz2|rar|7z|gz|bz2|Z)' ;;
+    mkcd) _message 'new directory name' ;;
+    lineCountForFolder) _message 'file extension, e.g. ts' ;;
+  esac
+}
+
+_filesystem "$@"

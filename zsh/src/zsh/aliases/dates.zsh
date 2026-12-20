@@ -44,3 +44,17 @@ alias agm="ag -e 'aft'"
 alias aga="ag -e 'eve' -s 'aft'"
 alias age="ag -e 'mid' -s 'eve'"
 alias agt="ag -n 1"
+
+# Print the OS: mac, linux, or windows (when uname is missing).
+function isMacLinuxOrWin() {
+  unameExists=$(command -v uname)
+  if [[ -z "$unameExists" ]]; then
+    echo "windows"
+  fi
+  output=$(uname -s)
+  if [[ ${output} == "Darwin" ]]; then
+    echo "mac"
+  elif [[ ${output} == "Linux" ]]; then
+    echo "linux"
+  fi
+}

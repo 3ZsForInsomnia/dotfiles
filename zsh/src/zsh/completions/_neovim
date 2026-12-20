@@ -1,4 +1,4 @@
-#compdef openNvim o genTags
+#compdef openNvim genTags
 
 # File and directory completion for various utility functions
 
@@ -13,17 +13,6 @@ function _file_functions_complete_args() {
         _alternative \
           'files:files:_comp-files-no-dirs' \
           'directories:directories:_directories'
-        return 0
-      fi
-      ;;
-    
-    o)
-      # Open function - files, directories, and URLs
-      if (( CURRENT == 2 )); then
-        _alternative \
-          'files:files:_comp-files-no-dirs' \
-          'directories:directories:_directories' \
-          'urls:URLs:(http:// https:// ftp:// file:// www.)'
         return 0
       fi
       ;;
@@ -75,7 +64,6 @@ function _neovim() {
   file_commands=(
     'v:Open with Neovim'
     'openNvim:Open with Neovim'
-    'o:Open file/directory/URL with system default'
     'genTags:Generate ctags for current directory'
     'goToPlugins:cd to Neovim plugins directory'
     'fcdf:Find and cd to file or directory'

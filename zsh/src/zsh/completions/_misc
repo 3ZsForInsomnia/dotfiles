@@ -1,4 +1,4 @@
-#compdef mkcd wttr wttr1 wttr3 wttrpng unstowAll fup
+#compdef wttr wttr1 wttr3 wttrpng unstowAll fup
 
 # Miscellaneous aliases and shortcuts completion
 
@@ -25,7 +25,6 @@ function _misc() {
     'allZsh:Open all zsh configs in Neovim'
     'allWez:Open all wezterm configs in Neovim'
     'rmrf:Remove files/directories recursively'
-    'mkcd:Make directory and cd into it'
     'cls:Clear terminal'
     '..:cd up one directory'
     '...:cd up two directories'

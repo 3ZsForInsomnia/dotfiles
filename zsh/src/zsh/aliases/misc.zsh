@@ -230,3 +230,64 @@ function update_yaml_property() {
   yq eval "$yaml_path = \"$value\"" "$file" >"$tmp_file"
   mv "$tmp_file" "$file"
 }
+
+# Jump to a zshmarks bookmark. Takes the bookmark name.
+alias j='jump'
+# Bookmark the current folder. Takes a name.
+alias b='bookmark'
+# List zshmarks bookmarks.
+alias shm='showmarks'
+
+# Run a command, then cd back to where you were.
+#
+# $1: Command, as one string
+function runThenReturn() {
+  pwd=$(pwd)
+  eval "$1"
+  cd "$pwd"
+}
+
+# Uppercase stdin.
+function toUpper() {
+  tr '[:lower:]' '[:upper:]'
+}
+
+# Print the 1-based position of a value in a list, or -1.
+#
+# $1: Value
+# $@: List, after the first
+function find_index() {
+  local input="$1"
+  shift
+  local options=("$@")
+
+  for i in $(seq 1 ${#options[@]}); do
+    if [[ "${options[$i]}" == "$input" ]]; then
+      echo "$i"
+      return 0
+    fi
+  done
+
+  echo "-1"
+  return 1
+}
+
+# Show a desktop notification (osascript on macOS, notify-send on Linux).
+#
+# $1: Message
+# $2: [Optional] Title
+function createNotification() {
+  if [[ "$MY_SYSTEM" == "mac" ]]; then
+    if [[ -z "$2" ]]; then
+      osascript -e "display notification \"$1\""
+    else
+      osascript -e "display notification \"$1\" with title \"$2\""
+    fi
+  elif [[ "$MY_SYSTEM" == "linux" ]]; then
+    if [[ -z "$2" ]]; then
+      notify-send "$1"
+    else
+      notify-send "$2" "$1"
+    fi
+  fi
+}

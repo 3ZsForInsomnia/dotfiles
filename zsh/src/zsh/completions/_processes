@@ -1,0 +1,12 @@
+#compdef killPort getProcessUsingPort killProcess
+
+# Completions for aliases/processes.zsh.
+
+function _processes() {
+  case $service in
+    killPort|getProcessUsingPort) _message 'port number' ;;
+    killProcess) _process_names ;;
+  esac
+}
+
+_processes "$@"

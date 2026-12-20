@@ -3,7 +3,9 @@ alias_path="$ZSH_CONFIG_DIR/aliases"
 sources=(
   "compilation.zsh"
   "ai.zsh"
-  "utils.zsh"
+  "utils/arguments.zsh"
+  "filesystem.zsh"
+  "processes.zsh"
   "makefiles.zsh"
 )
 

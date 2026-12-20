@@ -1,0 +1,16 @@
+#compdef jump
+
+# Bookmark names for zshmarks' jump (and the j alias, which completion sees as
+# jump). The bookmarks file has one "path|name" per line.
+
+function _jump() {
+  local -a bookmarks
+  local line
+
+  [[ -r $BOOKMARKS_FILE ]] && for line in "${(@f)$(<$BOOKMARKS_FILE)}"; do
+    bookmarks+=("${line##*|}:${line%|*}")
+  done
+  _describe 'bookmark' bookmarks
+}
+
+_jump "$@"
