@@ -1,4 +1,4 @@
-#compdef k kpf get_pods view_kpod_logs view_kpod_log_latest getKDepls delKDepl findAndDelKDepl getKPodStatus restartKPod kns kpsh kinto kdrst kdscale kspf ksview kpods_check kctx kplogs kjlogs kdesc kevents kgetall kwho_am_i kubeForwardPorts kfwd fkns fkctx fkp fks fkd fksvc fkcm fksecret fkjob
+#compdef view_kpod_log_latest getKDepls delKDepl findAndDelKDepl getKPodStatus restartKPod kns kpsh kinto kdrst kdscale kspf ksview kpods_check kctx kplogs kjlogs kdesc kevents kgetall kwho_am_i kubeForwardPorts kfwd fkns fkctx fkp fks fkd fksvc fkcm fksecret fkjob
 
 local -a commands
 commands=(

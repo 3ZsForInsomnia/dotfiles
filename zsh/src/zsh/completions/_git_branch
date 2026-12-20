@@ -1,4 +1,4 @@
-#compdef gbd gbD deleteMerged gdm gsup grsu gcbft gcbfx gcbch gcbrf gcbdc gcbst gcbts gbl
+#compdef gbd gbD deleteMerged gsup grsu gcbft gcbfx gcbch gcbrf gcbdc gcbst gcbts gbl
 
 # Load git completion cache system
 autoload -Uz "${0:h}/_git_cache_system" 2>/dev/null || true

@@ -1,4 +1,4 @@
-#compdef gm gma gmc gmff gmnf gmsq pullBranchThenMergeWithIt pullMasThenMergeWithIt gamc
+#compdef gm gmff gmnf gmsq pullBranchThenMergeWithIt gamc
 
 # Load git completion cache system
 autoload -Uz "${0:h}/_git_cache_system" 2>/dev/null || true

@@ -1,4 +1,4 @@
-#compdef getKDepls delKDepl findAndDelKDepl kdscale get_pods kplogs k kpf kinto
+#compdef getKDepls delKDepl findAndDelKDepl kdscale kplogs kinto
 
 # Load kubernetes completion cache system
 autoload -Uz "${0:h}/_kube_cache_system" 2>/dev/null || true

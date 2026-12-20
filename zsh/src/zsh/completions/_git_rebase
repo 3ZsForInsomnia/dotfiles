@@ -1,4 +1,4 @@
-#compdef grb grbi grbc grba grbs garbc pullBranchThenRebaseWithIt grbo grbsq grbas gstarbm gstarb grbh gpmm gprm pullMasThenRebaseWithIt
+#compdef grb grbi garbc pullBranchThenRebaseWithIt grbo grbsq gstarbm gstarb grbh gpmm gprm
 
 # Load git completion cache system
 autoload -Uz "${0:h}/_git_cache_system" 2>/dev/null || true

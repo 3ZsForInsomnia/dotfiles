@@ -1,4 +1,4 @@
-#compdef ghs ghe ghen select_run_for_workflow viewGhubPrChecks
+#compdef ghen select_run_for_workflow viewGhubPrChecks
 
 # Completion for GitHub CLI helper functions
 

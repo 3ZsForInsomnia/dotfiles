@@ -1,4 +1,4 @@
-#compdef myJira viewOpenTickets viewActiveTickets openTicket viewJiraTicket viewCurrentTicket viewUsersTickets assignTicket assignMe watchTicket commentOn moveTicketTo moveCurrentTicketTo moveCurrTicketToReview moveCurrTicketToQA moveCurrTicketToInProgress getConfluenceDoc
+#compdef viewOpenTickets viewActiveTickets openTicket viewJiraTicket viewCurrentTicket viewUsersTickets assignTicket assignMe watchTicket commentOn moveTicketTo moveCurrentTicketTo getConfluenceDoc
 
 # Completion for Jira CLI helper functions
 

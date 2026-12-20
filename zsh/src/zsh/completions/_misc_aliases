@@ -1,4 +1,4 @@
-#compdef dots dotsv notes notesv work workv src c q :q rezsh zshrc wezrc xconf xconvim xstate allZsh allWez rmrf mkcd cls .. ... .... ..... ~ shots tdata docs http http-server addcreds oreg wttr wttr1 wttr3 wttrpng unstow unstowAll dlslack dls fup
+#compdef mkcd wttr wttr1 wttr3 wttrpng unstowAll fup
 
 # Miscellaneous aliases and shortcuts completion
 

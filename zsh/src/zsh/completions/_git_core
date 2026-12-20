@@ -1,4 +1,4 @@
-#compdef groot goToGroot cst gibid gibidp gignore searchGitLogs gst gstuno currBranch ga gaa gc gci gempty gca gcan gcaa gco gcm gcb gd gds gdh gf gfo gu gup gp gpf gpff gpt grh grhh grhhm gundo gpause gback grs gsh gl glg glog lg lgl localGitIgnore gac gacp gaczp gfapu gfapf gfapm gr gra grr grurl fcom fgdiff fgsearch
+#compdef goToGroot cst gibid gibidp gignore searchGitLogs gst ga gaa gc gci gempty gca gcan gcaa gco gcb gd gds gdh gf gfo gu gup gp gpf gpff gpt grh grhh grs gsh gl glog gac gacp gaczp gfapu gr gra grr grurl fcom fgdiff fgsearch
 
 # Load git completion cache system
 autoload -Uz "${0:h}/_git_cache_system" 2>/dev/null || true

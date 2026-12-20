@@ -1,4 +1,4 @@
-#compdef lss lsg lsd lsr lsrg
+#compdef lss
 
 # Completions for the eza-based ls aliases (see aliases/searching.zsh,
 # aliases/lss.zsh). Plain `ls` lives in its own _ls file.

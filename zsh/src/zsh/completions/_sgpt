@@ -1,4 +1,4 @@
-#compdef ai ais aip aic ail aih air aipy
+#compdef aipy
 
 # Completion for Shell-GPT helper aliases
 

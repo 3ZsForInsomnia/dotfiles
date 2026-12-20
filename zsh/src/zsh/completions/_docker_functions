@@ -1,4 +1,4 @@
-#compdef d dinto dl dk dps dc dpr juiceShop docker
+#compdef docker
 
 # Docker completion system for common docker commands and aliases
 

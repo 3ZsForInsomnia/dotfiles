@@ -1,4 +1,4 @@
-#compdef gotoBpBe runBpBe goToCtBe runCtBe goToAuth runAuth runBeWith runBeWithLocal runBeDebugWith runBpMigrations useLocalCt useNonLocalCt useLocalBpAuth useNonLocalBpAuth getBpBeConfig updateBpBeConfig updateAquariumUrl
+#compdef runBeWith runBeWithLocal runBeDebugWith runBpMigrations useLocalCt useNonLocalCt useLocalBpAuth useNonLocalBpAuth getBpBeConfig updateBpBeConfig updateAquariumUrl
 
 # Completion for development environment backend functions
 

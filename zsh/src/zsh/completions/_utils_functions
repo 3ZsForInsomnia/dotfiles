@@ -1,4 +1,4 @@
-#compdef backup extract mkcd killPort killProcess kp getProcessUsingPort isMacLinuxOrWin makeExecutable checkArgument default runThenReturn o b j jump lc lineCountForFolder seeCpu seeMemory shm sortProcsByFilesOpen toUpper createNotification
+#compdef backup extract mkcd killPort killProcess getProcessUsingPort isMacLinuxOrWin checkArgument default runThenReturn o jump lineCountForFolder seeCpu seeMemory sortProcsByFilesOpen toUpper createNotification
 
 # Utility functions completion
 

@@ -1,4 +1,4 @@
-#compdef gob got gotc gocov gocov_open
+#compdef gocov gocov_open
 
 # Completion for Go language helper functions
 

@@ -1,4 +1,4 @@
-#compdef p p3 pe pel peg pyenv por porp posh poetry ve vea veag httpServe olo curlJSON flaskAppStart fas
+#compdef pyenv poetry curlJSON flaskAppStart
 
 # Python tools completion system
 

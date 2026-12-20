@@ -1,4 +1,4 @@
-#compdef v openNvim o genTags goToPlugins
+#compdef openNvim o genTags
 
 # File and directory completion for various utility functions
 

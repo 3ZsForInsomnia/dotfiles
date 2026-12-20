@@ -1,4 +1,4 @@
-#compdef zcomp-check zcomp zcomp-force zcomp-fg zcomp-stats zcomp-clean zcomp-clean-dry zcomp-invalidate zcomp-rebuild zcomp-info
+#compdef zcomp-check zcomp-info
 
 # Completion for ZSH compilation cache management commands
 

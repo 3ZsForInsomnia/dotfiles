@@ -1,4 +1,4 @@
-#compdef awky cl CL copy paste clip
+#compdef awky cl CL
 
 # Completion for global dash-g aliases and helper functions
 # Note: Global aliases (-g) don't need completions as they work mid-pipeline

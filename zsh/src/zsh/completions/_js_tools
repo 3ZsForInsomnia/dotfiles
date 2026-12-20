@@ -1,4 +1,4 @@
-#compdef nr n y npm yarn nx nxs nxt nxtc nxb nxl nxg nrd nrb nrt nrl nrsto ni niglobal ng nin nins http shadadd jup watch cleanAndInstall cleanDeps installDeps detectNpmOrYarn getLockfile version
+#compdef nr npm yarn nx nrd nrb nrt nrl nrsto ni niglobal nin nins watch cleanDeps installDeps detectNpmOrYarn getLockfile
 
 # JavaScript/TypeScript tools completion system
 

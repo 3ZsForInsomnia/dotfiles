@@ -1,4 +1,4 @@
-#compdef setSlack clearSlackStatus slackClear setSlackToAvailable slackAvailable setSlackToBusy slackBusy setSlackToSmallTask slackSmall setSlackToLargeTask slackLarge setSlackToPRs
+#compdef setSlack clearSlackStatus setSlackToAvailable setSlackToBusy setSlackToSmallTask setSlackToLargeTask
 
 # Completion for Slack status helper functions
 

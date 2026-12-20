@@ -1,4 +1,4 @@
-#compdef fef ftags fcdf fda fbm fkill fkillport flp fenv frg alg f ff fzp fzv fzo fzz find grep
+#compdef fef ftags fcdf fda fbm fkill fkillport flp fenv frg
 
 # Search and FZF functions completion
 # Most of these are interactive FZF functions that don't take arguments
