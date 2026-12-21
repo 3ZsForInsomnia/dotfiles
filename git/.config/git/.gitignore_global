@@ -1,5 +1,7 @@
 tags
 tags.*
+# Ctags output, not zsh files that happen to be named tags
+!tags.zsh
 confluence/*.json
 .DS_STORE
 src/apps/backend/btx/conf.base.qat.yaml
