@@ -26,6 +26,7 @@ unset plugin_entry plugin_fields
 zsh-defer setup_deferred_env
 zsh-defer source "$ZSH_CONFIG_DIR/tools/reveal-alias.zsh"
 zsh-defer source "$ZSH_CONFIG_DIR/tools/you-should-use.zsh"
+zsh-defer source "$ZSH_CONFIG_DIR/tools/dotenv.zsh"
 zsh-defer zsh_compile_daily
 
 fpath=("$ZSH_CONFIG_DIR/tools/zh/functions" $fpath)
