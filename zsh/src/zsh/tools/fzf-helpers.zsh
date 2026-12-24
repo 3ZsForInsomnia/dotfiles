@@ -5,6 +5,10 @@
 
 ### Universal FZF Configuration
 
+# alt-y copies the selected items, one per line, with whichever clipboard tool
+# this OS has.
+(( $+commands[pbcopy] )) && fzf_copy_command=pbcopy || fzf_copy_command='xclip -sel clip'
+
 # Set universal FZF defaults
 export FZF_DEFAULT_OPTS="
   --multi
@@ -15,9 +19,10 @@ export FZF_DEFAULT_OPTS="
   --bind='alt-p:toggle-preview'
   --bind='alt-v:execute(nvim {+})'
   --bind='alt-o:execute(open {+})'
-  --bind='alt-y:execute(echo {+} | tr \" \" \"\n\" | pbcopy)'
+  --bind='alt-y:execute(printf \"%s\\n\" {+} | $fzf_copy_command)'
   --bind='ctrl-s:execute(_fzf_inspect {})'
 "
+unset fzf_copy_command
 
 # History search configuration (keeps chronological order)
 export FZF_CTRL_R_OPTS="--reverse --no-sort"
