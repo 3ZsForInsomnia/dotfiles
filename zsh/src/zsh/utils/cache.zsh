@@ -6,7 +6,7 @@ zmodload -F zsh/stat b:zstat
 zmodload -F zsh/files b:zf_mkdir b:zf_mv b:zf_rm
 zmodload zsh/datetime zsh/mapfile
 
-typeset -g ZSH_COMMAND_CACHE_DIR=${XDG_CACHE_HOME:-$HOME/.cache}/command-output
+typeset -g ZSH_COMMAND_CACHE_DIR=${XDG_CACHE_HOME:-$HOME/.cache}/zsh/cache
 
 # Sets REPLY to the file for a key. Keys can contain anything but `/`, which
 # is swapped for `%`.
