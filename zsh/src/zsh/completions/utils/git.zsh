@@ -1,8 +1,8 @@
 # Git data for completions, one `name:description` per line for _describe.
-# Branch lists come from utils/cache.zsh with background refresh: a tab gets
-# the cached list right away (~1 ms instead of ~45 ms in a big repo), and git
-# is re-read behind it, so a branch created a moment ago shows from the next
-# tab on. Tags, commits, and remotes are read straight from git.
+# Branch and tag lists come from utils/cache.zsh with background refresh: a
+# tab gets the cached list right away (~1 ms instead of ~45 ms in a big repo),
+# and git is re-read behind it, so a branch or tag created a moment ago shows
+# from the next tab on. Commits and remotes are read straight from git.
 
 (( $+functions[cache_get] )) || source "$ZSH_CONFIG_DIR/utils/cache.zsh"
 
@@ -24,6 +24,11 @@ function _git_comp_branches() {
 function _git_comp_local_branches() {
   _git_comp_repo_root || return
   cache_get -b "git:$REPLY:local-branches" 0 _git_comp_local_branches_from_git
+}
+
+function _git_comp_tags() {
+  _git_comp_repo_root || return
+  cache_get -b "git:$REPLY:tags" 0 _git_comp_tags_from_git
 }
 
 # Local branches by most recent commit, then remote branches by most recent
@@ -56,7 +61,7 @@ function _git_comp_local_branches_from_git() {
 }
 
 # Tags, newest version first.
-function _git_comp_tags() {
+function _git_comp_tags_from_git() {
   git tag --sort=-version:refname --format='%(refname:short):%(creatordate:short) - %(subject)' 2>/dev/null
 }
 
