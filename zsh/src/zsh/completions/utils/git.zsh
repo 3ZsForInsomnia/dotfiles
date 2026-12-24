@@ -1,10 +1,34 @@
 # Git data for completions, one `name:description` per line for _describe.
-# Read straight from git: local refs are fast enough (~15-30 ms for hundreds of
-# branches) that caching would only make the lists stale.
+# Branch lists come from utils/cache.zsh with background refresh: a tab gets
+# the cached list right away (~1 ms instead of ~45 ms in a big repo), and git
+# is re-read behind it, so a branch created a moment ago shows from the next
+# tab on. Tags, commits, and remotes are read straight from git.
+
+(( $+functions[cache_get] )) || source "$ZSH_CONFIG_DIR/utils/cache.zsh"
+
+# Sets REPLY to the repo's root folder (the one with .git), or fails.
+function _git_comp_repo_root() {
+  local folder=$PWD
+
+  while [[ $folder != / && ! -e $folder/.git ]]; do
+    folder=${folder:h}
+  done
+  [[ -e $folder/.git ]] && REPLY=$folder
+}
+
+function _git_comp_branches() {
+  _git_comp_repo_root || return
+  cache_get -b "git:$REPLY:branches" 0 _git_comp_branches_from_git
+}
+
+function _git_comp_local_branches() {
+  _git_comp_repo_root || return
+  cache_get -b "git:$REPLY:local-branches" 0 _git_comp_local_branches_from_git
+}
 
 # Local branches by most recent commit, then remote branches by most recent
 # commit, skipping remote ones that have a local branch of the same name.
-function _git_comp_branches() {
+function _git_comp_branches_from_git() {
   # One git call for both kinds; each line starts with refs/heads/ or refs/remotes/.
   local format='%(refname)%09%(refname:short):%(committerdate:relative) - %(contents:subject)'
   local -a refs local_lines remote_lines
@@ -27,7 +51,7 @@ function _git_comp_branches() {
 }
 
 # Local branches only, by most recent commit.
-function _git_comp_local_branches() {
+function _git_comp_local_branches_from_git() {
   git for-each-ref --sort=-committerdate --format='%(refname:short):%(committerdate:relative) - %(contents:subject)' refs/heads 2>/dev/null
 }
 
