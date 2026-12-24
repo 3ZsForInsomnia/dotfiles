@@ -1,7 +1,7 @@
 #compdef gbd gbD deleteMerged gsup grsu gcbft gcbfx gcbch gcbrf gcbdc gcbst gcbts gbl
 
 # Load git completion cache system
-autoload -Uz "$ZSH_CONFIG_DIR/completions/utils/_git-cache" 2>/dev/null || true
+(( $+functions[_git_comp_branches] )) || source "$ZSH_CONFIG_DIR/completions/utils/git.zsh"
 
 # Function to provide smart argument completion for git branch functions
 function _git_branch_complete_args() {
@@ -16,24 +16,23 @@ function _git_branch_complete_args() {
         local branch desc
         
         # Load cache system if available
-        if (( $+functions[_git_comp_branches] )); then
+        if (( $+functions[_git_comp_local_branches] )); then
           while IFS=':' read -r branch desc; do
             [[ -n "$branch" ]] || continue
-            # Only show local branches for deletion
-            [[ "$branch" != *"/"* ]] && descriptions+=("$branch:$desc")
-          done < <(_git_comp_branches 2>/dev/null)
+            descriptions+=("$branch:$desc")
+          done < <(_git_comp_local_branches 2>/dev/null)
           
           if (( ${#descriptions[@]} > 0 )); then
-            _describe 'local branches' descriptions
+            _describe -V 'local branches' descriptions
             return 0
           fi
         fi
         
         # Fallback to basic branch completion
         local -a fallback_branches
-        fallback_branches=($(git branch --format='%(refname:short)' 2>/dev/null))
+        fallback_branches=($(git branch --sort=-committerdate --format='%(refname:short)' 2>/dev/null))
         if (( ${#fallback_branches[@]} > 0 )); then
-          _describe 'local branches' fallback_branches
+          _describe -V 'local branches' fallback_branches
           return 0
         fi
         ;;

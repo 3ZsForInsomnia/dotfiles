@@ -1,7 +1,7 @@
 #compdef grb grbi garbc pullBranchThenRebaseWithIt grbo grbsq gstarbm gstarb grbh gpmm gprm
 
 # Load git completion cache system
-autoload -Uz "$ZSH_CONFIG_DIR/completions/utils/_git-cache" 2>/dev/null || true
+(( $+functions[_git_comp_branches] )) || source "$ZSH_CONFIG_DIR/completions/utils/git.zsh"
 
 # Function to provide smart argument completion for git rebase functions
 function _git_rebase_complete_args() {
@@ -23,16 +23,16 @@ function _git_rebase_complete_args() {
           done < <(_git_comp_branches 2>/dev/null)
           
           if (( ${#descriptions[@]} > 0 )); then
-            _describe 'git branches' descriptions
+            _describe -V 'git branches' descriptions
             return 0
           fi
         fi
         
         # Fallback to basic branch completion
         local -a fallback_branches
-        fallback_branches=($(git branch --format='%(refname:short)' 2>/dev/null))
+        fallback_branches=($(git branch --sort=-committerdate --format='%(refname:short)' 2>/dev/null))
         if (( ${#fallback_branches[@]} > 0 )); then
-          _describe 'git branches' fallback_branches
+          _describe -V 'git branches' fallback_branches
           return 0
         fi
         ;;
@@ -48,15 +48,15 @@ function _git_rebase_complete_args() {
           done < <(_git_comp_branches 2>/dev/null)
           
           if (( ${#descriptions[@]} > 0 )); then
-            _describe 'git branches' descriptions
+            _describe -V 'git branches' descriptions
             return 0
           fi
         fi
         
         local -a fallback_branches
-        fallback_branches=($(git branch --format='%(refname:short)' 2>/dev/null))
+        fallback_branches=($(git branch --sort=-committerdate --format='%(refname:short)' 2>/dev/null))
         if (( ${#fallback_branches[@]} > 0 )); then
-          _describe 'git branches' fallback_branches
+          _describe -V 'git branches' fallback_branches
           return 0
         fi
         ;;
@@ -94,12 +94,12 @@ function _git_rebase_complete_args() {
         while IFS= read -r branch; do
           [[ -n "$branch" ]] || continue
           branch_names+=("$branch")
-        done < <(git branch --format='%(refname:short)' 2>/dev/null)
+        done < <(git branch --sort=-committerdate --format='%(refname:short)' 2>/dev/null)
         
         if (( CURRENT == 2 )); then
           # First argument: onto branch (all branches available)
           if (( ${#branch_names[@]} > 0 )); then
-            _describe 'onto branch' branch_names
+            _describe -V 'onto branch' branch_names
             return 0
           fi
         elif (( CURRENT == 3 )); then
@@ -114,7 +114,7 @@ function _git_rebase_complete_args() {
           done
           
           if (( ${#filtered_branches[@]} > 0 )); then
-            _describe 'source branch' filtered_branches
+            _describe -V 'source branch' filtered_branches
             return 0
           fi
         fi
@@ -139,10 +139,10 @@ function _git_rebase_complete_args() {
           while IFS= read -r branch; do
             [[ -n "$branch" ]] || continue
             branch_names+=("$branch")
-          done < <(git branch --format='%(refname:short)' 2>/dev/null)
+          done < <(git branch --sort=-committerdate --format='%(refname:short)' 2>/dev/null)
 
           if (( ${#branch_names[@]} > 0 )); then
-            _describe 'branch to restack' branch_names
+            _describe -V 'branch to restack' branch_names
             return 0
           fi
         fi

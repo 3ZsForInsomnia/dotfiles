@@ -1,7 +1,7 @@
 #compdef gbs gbg gbb gbr gbsk gbst gbsa fbisect fbisect-next gbsl gbsv gbshelp gbsquick gbstag
 
 # Load git completion cache system
-autoload -Uz "$ZSH_CONFIG_DIR/completions/utils/_git-cache" 2>/dev/null || true
+(( $+functions[_git_comp_branches] )) || source "$ZSH_CONFIG_DIR/completions/utils/git.zsh"
 
 # Function to provide smart argument completion for git bisect functions
 function _git_bisect_complete_args() {

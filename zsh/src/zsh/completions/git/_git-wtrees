@@ -18,10 +18,10 @@ function _git_worktree_complete_args() {
           while IFS= read -r branch; do
             [[ -n "$branch" ]] || continue
             branches+=("$branch")
-          done < <(git branch --format='%(refname:short)' 2>/dev/null)
+          done < <(git branch --sort=-committerdate --format='%(refname:short)' 2>/dev/null)
           
           if (( ${#branches[@]} > 0 )); then
-            _describe 'git branches' branches
+            _describe -V 'git branches' branches
             return 0
           fi
         fi

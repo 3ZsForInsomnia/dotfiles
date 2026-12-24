@@ -1,7 +1,7 @@
 #compdef gt gtc gtca gtd gtdr gtp ftag ftagco gtshow gtlog gtdiff gtnext
 
 # Load git completion cache system
-autoload -Uz "$ZSH_CONFIG_DIR/completions/utils/_git-cache" 2>/dev/null || true
+(( $+functions[_git_comp_branches] )) || source "$ZSH_CONFIG_DIR/completions/utils/git.zsh"
 
 # Function to provide smart argument completion for git tag functions
 function _git_tags_complete_args() {

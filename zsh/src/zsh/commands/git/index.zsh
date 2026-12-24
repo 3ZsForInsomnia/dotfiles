@@ -12,12 +12,6 @@ for git_file in "$git_dir"/*.zsh(N); do
 done
 unset git_file
 
-# Initialize git completion cache integration
-# This integrates cache updates with git fetch functions
-if [[ -f "$ZSH_CONFIG_DIR/completions/utils/_git-completion-integration" ]]; then
-  source "$ZSH_CONFIG_DIR/completions/utils/_git-completion-integration"
-fi
-
 # Initialize git tag completion
 if [[ -f "$ZSH_CONFIG_DIR/completions/utils/_git-tag-completion" ]]; then
   source "$ZSH_CONFIG_DIR/completions/utils/_git-tag-completion"
