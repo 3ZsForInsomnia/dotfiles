@@ -20,7 +20,18 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'Reminder: stay in voice (voice.md). Do the work first, then talk to Zach in one block at the end, like across the desk, not like a report.'"
+            "command": "$HOME/.claude/hooks/reload-instructions.py"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/reload-instructions.py"
           }
         ]
       }
