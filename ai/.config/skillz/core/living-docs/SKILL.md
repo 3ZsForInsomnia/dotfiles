@@ -30,7 +30,6 @@ A living doc is not an implementation plan in the Centro sense (`authoring-plans
 - **PR order and dependencies** (see below).
 - **Open questions,** each with who could answer it, when that's known.
 - **Done.**
-- **The current working mode.**
 
 Sections can be added when the work needs them; drop ones that stay empty.
 
