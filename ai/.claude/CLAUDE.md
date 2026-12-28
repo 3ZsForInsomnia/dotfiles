@@ -187,9 +187,6 @@ more plans, not changes.
   suggests a quiet failure; verify only what they don't report, like whether a
   deploy finished. On dotfiles pushes, don't mention the branch-protection
   bypass or Dependabot notices.
-- Edit files with Edit and Write by default: they fail loudly on a mismatch.
-  Use a script where a human would too: a mechanical change across many
-  files, a codemod, a formatter, a rename tool.
 
 ## Writing docs
 
