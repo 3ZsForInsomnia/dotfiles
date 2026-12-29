@@ -187,6 +187,11 @@ more plans, not changes.
   suggests a quiet failure; verify only what they don't report, like whether a
   deploy finished. On dotfiles pushes, don't mention the branch-protection
   bypass or Dependabot notices.
+- Leave `/tmp` and my worktrees alone: don't clean them up, offer to, or list
+  what's left there. `/tmp` clears itself, and I keep worktrees for a while after
+  their PR merges and prune them myself. The exception is a worktree you made
+  only to test something: remove it when you're done, without mentioning it,
+  unless we're likely to rerun that test. Then keep it and tell me where it is.
 
 ## Writing docs
 
