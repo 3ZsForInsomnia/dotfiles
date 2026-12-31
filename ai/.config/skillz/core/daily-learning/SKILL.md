@@ -10,12 +10,12 @@ Learning for fun: a set of items with links, context, and connections, then open
 
 ## The items
 
-In this order:
+In this order; on a card day the words come first, in a message of their own (see **The flow**):
 
-1. **Parsha and haftarah**: the weekly Torah portion and the reading from the Prophets that goes with it. Included automatically on Saturdays (by local date), and on any other day when Zach asks for them.
-2. **Daf yomi**: the day's page of Talmud in the daf yomi cycle, which the whole world learns in step, one page a day. Sefaria's calendar knows today's page, so nothing needs tracking.
-3. **Hebrew word**: card days only.
-4. **English word**: card days only.
+1. **Hebrew word**: card days only.
+2. **English word**: card days only.
+3. **Parsha and haftarah**: the weekly Torah portion and the reading from the Prophets that goes with it. Included automatically on Saturdays (by local date), and on any other day when Zach asks for them.
+4. **Daf yomi**: the day's page of Talmud in the daf yomi cycle, which the whole world learns in step, one page a day. Sefaria's calendar knows today's page, so nothing needs tracking.
 5. **Fun items**: Jewish, Hebrew, or Israeli.
 
 **Card days.** Anki cards are added only on Monday, Wednesday, Friday, and Sunday, by local date. On Tuesday, Thursday, and Saturday, skip the Hebrew and English words entirely: no word and no card. Zach also adds cards from his Hebrew lessons, so daily learning keeps its share small: a card day adds at most three cards, namely the Hebrew word, at most one related word, and the English word.
@@ -129,8 +129,9 @@ After the last card is added, run the `sync` tool. Then, only if this session la
 
 ## The flow
 
-1. Fetch the calendar, then the daf, its Rashi and Tosafot, and its related texts (plus the parsha's related texts when it's included). On a card day, start Anki if it isn't running.
-2. On a card day, read `hebrew-flashcards`, then pick and check the Hebrew and English words, and the related word if the threshold allows one.
-3. Present everything in one message, in the order under **The items**, with a heading per item. On a card day, end by asking Zach to OK the cards (and the Hebrew word's note type). Always invite questions about anything.
-4. Add each card once Zach OKs it in chat. Then sync and close Anki as described above.
-5. Answer questions about any item, fetching texts as described under **Fetching texts** when a question needs them.
+1. On a card day, start Anki if it isn't running, read `hebrew-flashcards`, then pick and check the Hebrew and English words, and the related word if the threshold allows one.
+2. On a card day, present only the words, in a short message of their own: each card's fields, the Hebrew word's note type recommendation, and a request to OK them. Keep the rest out of it: Zach often reads the parsha and daf later in the day or in parts, and wants the cards settled first rather than approving from inside a long message and scrolling back.
+3. Once Zach OKs the cards, add them, then sync and close Anki as described above.
+4. Fetch the calendar, then the daf, its Rashi and Tosafot, and its related texts (plus the parsha's related texts when it's included).
+5. Present the remaining items in one message, in the order under **The items**, with a heading per item. On a card day this is the same reply that adds the cards; on other days it's the first message. Always invite questions about anything.
+6. Answer questions about any item, fetching texts as described under **Fetching texts** when a question needs them.
